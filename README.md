@@ -67,3 +67,13 @@ DigitalOcean App Platform serves the app through Cloudflare, so badges are cache
 - Verify with `curl -sI https://badge.daywalker.dev/b/pill/a/b.svg` and look for `cf-cache-status: HIT`.
 
 See `ROADMAP.md` for planned reliability and feature work.
+
+## Icons
+
+`i=<slug>` takes a [simple-icons](https://simpleicons.org) brand slug (`github`) or a Font Awesome icon as `fa-<family>-<name>` (`fa-solid-rocket`, `fa-duotone-house`, `fa-sharp-light-bolt`, `fa-brands-github`). Pick one visually with **Browse** in the editor or on `/icons`.
+
+Font Awesome glyphs are packed at build time by `scripts/fa-pack.mjs` into `fa-data/` (gitignored). The packer uses Pro when it can and Free otherwise.
+
+- **Local:** `FA_SRC=/path/to/node_modules/@fortawesome/fontawesome-pro pnpm fa:pack`
+- **Deploy:** add `FONTAWESOME_NPM_AUTH_TOKEN` as an encrypted **build time** variable in App Platform. A missing or rejected token falls back to Free, so the build never fails.
+- Pro assets stay out of git. Keep the repository private and check Font Awesome's license terms for hosted use.

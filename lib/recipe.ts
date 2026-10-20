@@ -60,7 +60,7 @@ export function applyOptions(style: StyleId, texts: string[], q: Query, numeric?
     const ic = parseColor(q.get("ic"));
     if (ic) seg.iconColor = ic;
     const icon = icons[idx]?.toLowerCase();
-    if (icon && /^[a-z0-9]{1,40}$/.test(icon)) seg.icon = icon;
+    if (icon && /^[a-z0-9-]{1,64}$/.test(icon)) seg.icon = icon;
     if (idx === texts.length - 1 && series.length > 1) seg.series = series;
     return seg;
   });

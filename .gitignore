@@ -52,3 +52,7 @@ UNSUPPORTED.local.md
 .turbo/
 .pnpm-store/
 *.tsbuildinfo
+
+# Font Awesome packed data and local source (licensed assets, never commit)
+/fa-data/
+/.fa-src/

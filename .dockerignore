@@ -8,3 +8,5 @@ docs
 .env*
 UNSUPPORTED.local.md
 npm-debug.log*
+fa-data
+.fa-src

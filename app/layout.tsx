@@ -57,6 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/catalogue" className="text-muted hover:text-foreground">
               Catalogue
             </Link>
+            <Link href="/icons" className="text-muted hover:text-foreground">
+              Icons
+            </Link>
             <Link href="/boards" className="text-muted hover:text-foreground">
               Boards
             </Link>
