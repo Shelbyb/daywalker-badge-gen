@@ -75,4 +75,5 @@ Update this file after every task. Commit after every task.
 - After adding new route files, restart `next dev` (HMR missed a new export once).
 - Phase 7-8 done. `pnpm build` passes (PPR on /editor, /catalogue, /catalogue/[slug]); prod smoke-tested.
 - Visual polish pass done: pill/outline value text now theme-aware via StyleOut.css + themes.themed().
+- Deploy: Docker standalone image on DO App Platform (.do/app.yaml, Dockerfile, /healthz), site https://badge.daywalker.dev.
 - Added: GitHub Actions status, PyPI, crates.io, Codecov sources; lc/ic/ts/tc options (label colour, icon colour, colour-by-value scales); editor UI for them. Remaining gaps live in UNSUPPORTED.local.md (gitignored).
