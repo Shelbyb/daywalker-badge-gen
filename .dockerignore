@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.do
+*.md
+!README.md
+docs
+.env*
+UNSUPPORTED.local.md
+npm-debug.log*
