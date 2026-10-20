@@ -3,7 +3,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PAGE_SIZE, brandBadgePath, searchIcons } from "@/lib/catalogue";
 
-export const metadata: Metadata = { title: "Catalogue" };
+export const metadata: Metadata = {
+  title: "Badge catalogue: languages, frameworks and tools",
+  description: "Ready-made README badges for thousands of languages, frameworks and tools in their brand colours. Pick one, pick a style, copy.",
+  alternates: { canonical: "/catalogue" },
+};
 
 function Skeleton() {
   return (

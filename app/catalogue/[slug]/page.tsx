@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { POPULAR, stylesFor } from "@/lib/catalogue";
+import { JsonLd } from "@/components/JsonLd";
 import { getIcon } from "@/lib/icons";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return POPULAR.map((slug) => ({ slug }));
@@ -12,7 +14,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/catalogue/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const icon = getIcon(slug);
-  return { title: icon ? `${icon.title} badges` : "Not found" };
+  if (!icon) return { title: "Not found", robots: { index: false } };
+  const title = `${icon.title} badge for your README`;
+  const description = `Add a ${icon.title} badge to your README in ten styles: flat, gradient, outline, pill, glossy, neon, retro, minimal, ribbon and terminal. Free, copy as Markdown or HTML.`;
+  return { title, description, alternates: { canonical: `/catalogue/${slug}` }, openGraph: { title, description, url: `/catalogue/${slug}` } };
 }
 
 async function Detail({ params }: { params: PageProps<"/catalogue/[slug]">["params"] }) {
@@ -21,7 +26,18 @@ async function Detail({ params }: { params: PageProps<"/catalogue/[slug]">["para
   if (!data) notFound();
   return (
     <>
-      <h1 className="text-2xl font-bold">{data.icon.title}</h1>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Catalogue", item: `${SITE_URL}/catalogue` },
+            { "@type": "ListItem", position: 3, name: data.icon.title, item: `${SITE_URL}/catalogue/${slug}` },
+          ],
+        }}
+      />
+      <h1 className="text-2xl font-bold">{data.icon.title} README badges</h1>
       <p className="mb-6 mt-1 text-sm text-muted">Pick a style, then open it in the editor to tweak and copy.</p>
       <ul className="space-y-3">
         {data.variants.map((v) => (
