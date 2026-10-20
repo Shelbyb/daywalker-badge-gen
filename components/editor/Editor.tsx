@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { LIMITS, optionsQuery, specToPath } from "@/lib/recipe";
 import { ANIMATIONS, THEMES, type BadgeSpec, type Segment } from "@/lib/render/types";
+import { SaveToBoard } from "./SaveToBoard";
 import { SnippetTabs } from "./SnippetTabs";
 import { StylePicker } from "./StylePicker";
 
@@ -237,6 +238,9 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
 
         <section className="rounded-xl border border-line bg-surface p-4">
           <SnippetTabs path={path} alt={spec.segments.map((s) => s.text).join(": ")} link={spec.link} />
+          <div className="mt-4 border-t border-line pt-3">
+            <SaveToBoard path={path} alt={spec.segments.map((s) => s.text).join(": ")} />
+          </div>
         </section>
       </div>
     </div>

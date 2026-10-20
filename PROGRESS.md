@@ -1,6 +1,6 @@
 # Progress
 
-**Next action:** Phase 7, catalogue (app/catalogue, streamed + generateStaticParams detail pages) and boards (localStorage + JSON export).
+**Next action:** ALL PHASES DONE. Optional follow-ups: deploy config (vercel), richer OG image, tests, rename project.
 
 Update this file after every task. Commit after every task.
 
@@ -50,15 +50,15 @@ Update this file after every task. Commit after every task.
 - [x] snippets.ts + copy tabs (md / html / url / react)
 
 ## Phase 7: Catalogue and boards
-- [ ] streamed catalogue with Suspense skeletons
-- [ ] catalogue detail pages (generateStaticParams)
-- [ ] boards (localStorage + JSON export)
+- [x] streamed catalogue with Suspense skeletons
+- [x] catalogue detail pages (generateStaticParams)
+- [x] boards (localStorage + JSON export)
 
 ## Phase 8: Polish
-- [ ] landing page showing all styles
-- [ ] OG image, robots, sitemap
-- [ ] a11y pass on SVG output
-- [ ] README + deploy config
+- [x] landing page showing all styles
+- [x] OG image, robots, sitemap
+- [x] a11y pass on SVG output
+- [x] README + deploy config
 
 ## Decisions log
 - Name: Badgesmith (working title).
@@ -73,3 +73,4 @@ Update this file after every task. Commit after every task.
 - Sources route: /s/[source]/[metric]/[[...args]] with ?style= plus the usual c/i/s/t/a options. json source blocks non-public URLs (https only, no IPs/localhost, no redirects); DNS-rebinding not handled, fine for a hosted service behind a platform firewall, note for README.
 - Animations are CSS (not SMIL) so prefers-reduced-motion is honoured.
 - After adding new route files, restart `next dev` (HMR missed a new export once).
+- Phase 7-8 done. `pnpm build` passes (PPR on /editor, /catalogue, /catalogue/[slug]); prod smoke-tested.

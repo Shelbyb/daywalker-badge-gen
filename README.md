@@ -1,0 +1,51 @@
+# Badgesmith
+
+Design and serve your own README badges. Ten styles, live data, themes, sparklines and animation, all rendered by this app as plain SVG.
+
+Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS v4 and TypeScript.
+
+## Run it
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build && pnpm start
+```
+
+Optional env vars: `GITHUB_TOKEN` (higher GitHub API rate limit), `NEXT_PUBLIC_SITE_URL` (sitemap and metadata base).
+
+## Badge URLs
+
+Static: `/b/<style>/<label>/<value>[/<value>…].svg`
+
+| Query | Meaning |
+|---|---|
+| `c` | colours per segment, comma separated hex or names (`,2ea44f` colours only the second) |
+| `i` | icon slug per segment ([simple-icons](https://simpleicons.org)), e.g. `github,` |
+| `s` | sparkline numbers on the last segment, e.g. `2,4,3,6` |
+| `t` | `light`, `dark` or `auto` (default) |
+| `a` | `pulse`, `shimmer` or `blink` |
+
+Text: `_` is a space, `__` is a literal underscore.
+
+Live: `/s/<source>/<metric>/<args…>?style=pill`
+
+- `/s/github/stars|forks|issues|license|language|last-commit|release/<owner>/<repo>`
+- `/s/npm/version|downloads|license|types/<package>`
+- `/s/json/<label>?url=<https url>&path=$.a.b`
+- `/s/series/<label>?v=1,4,2,6`
+
+Styles: `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `minimal`, `ribbon`, `terminal`.
+
+## Layout
+
+- `lib/render`: pure SVG renderer. One file per style in `styles/`, shared layout in `kit.ts`.
+- `lib/sources`: live data sources behind one `Source` interface (`'use cache'` for upstream calls).
+- `lib/recipe.ts`: URL to spec codec. `lib/snippets.ts`: Markdown/HTML/URL/React output.
+- `app/b`, `app/s`: SVG route handlers. `app/editor`, `app/catalogue`, `app/boards`: UI.
+
+## Notes
+
+- All user text is XML-escaped; colours are validated; `/s/json` only fetches public https URLs (no IPs, localhost, redirects). DNS rebinding is not mitigated, so run it behind a platform with egress controls if you expose it widely.
+- Animations are CSS, so `prefers-reduced-motion` is respected.
+- No tests yet.
