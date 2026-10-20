@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BoardsView } from "@/components/boards/BoardsView";
 
-export const metadata: Metadata = { title: "Boards" };
+export const metadata: Metadata = { title: "Boards", robots: { index: false, follow: true } };
 
 export default function BoardsPage() {
   return (

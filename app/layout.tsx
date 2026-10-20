@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { DESCRIPTION, KEYWORDS, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,8 +16,25 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Badgesmith", template: "%s · Badgesmith" },
-  description: "Design and serve your own README badges: ten styles, live data, themes and animation.",
+  title: { default: `${SITE_NAME}: ${TAGLINE} for GitHub, npm and more`, template: `%s · ${SITE_NAME}` },
+  description: DESCRIPTION,
+  keywords: KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Daywalker", url: "https://daywalker.dev" }],
+  creator: "Daywalker",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url: "/", title: `${SITE_NAME}: ${TAGLINE}`, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: `${SITE_NAME}: ${TAGLINE}`, description: DESCRIPTION },
+  manifest: "/manifest.webmanifest",
+  category: "developer tools",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1116" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <header className="border-b border-line">
           <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 text-sm" aria-label="Main">
-            <Link href="/" className="font-bold">
+            <Link href="/" className="flex items-center gap-2 font-bold">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/logo-128.png" alt="" width={28} height={28} />
               Badgesmith
             </Link>
             <Link href="/editor" className="text-muted hover:text-foreground">

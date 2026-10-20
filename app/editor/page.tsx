@@ -4,7 +4,11 @@ import { Editor } from "@/components/editor/Editor";
 import { parseRecipe } from "@/lib/recipe";
 import type { BadgeSpec } from "@/lib/render/types";
 
-export const metadata: Metadata = { title: "Editor" };
+export const metadata: Metadata = {
+  title: "Badge editor: design and copy README badges",
+  description: "Pick a style, set colours and icons, add live GitHub, npm or PyPI data, then copy Markdown, HTML or a URL. No signup.",
+  alternates: { canonical: "/editor" },
+};
 
 const DEFAULT: BadgeSpec = {
   style: "gradient",

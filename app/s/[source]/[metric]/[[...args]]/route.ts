@@ -1,15 +1,8 @@
 import type { NextRequest } from "next/server";
 import { applyOptions, isStyle } from "@/lib/recipe";
 import { renderBadge } from "@/lib/render";
+import { CACHE, svgResponse } from "@/lib/svg-response";
 import { SOURCES, SourceError, type SourceResult } from "@/lib/sources";
-
-const BASE = {
-  "Content-Type": "image/svg+xml; charset=utf-8",
-  "X-Content-Type-Options": "nosniff",
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
-};
-const OK = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
-const ERR = "public, max-age=60, s-maxage=120";
 
 export async function GET(req: NextRequest, ctx: RouteContext<"/s/[source]/[metric]/[[...args]]">) {
   const { source, metric, args = [] } = await ctx.params;
@@ -33,5 +26,5 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/s/[source]/[metr
   if (!label.icon && result.icon && ok) label.icon = result.icon;
   if (!value.color && result.color) value.color = result.color;
   if (result.series && !value.series) value.series = result.series;
-  return new Response(renderBadge(spec), { headers: { ...BASE, "Cache-Control": ok ? OK : ERR } });
+  return svgResponse(req, renderBadge(spec), ok ? CACHE.live : CACHE.error);
 }

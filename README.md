@@ -56,3 +56,14 @@ Styles: `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `m
 - All user text is XML-escaped; colours are validated; `/s/json` only fetches public https URLs (no IPs, localhost, redirects). DNS rebinding is not mitigated, so run it behind a platform with egress controls if you expose it widely.
 - Animations are CSS, so `prefers-reduced-motion` is respected.
 - No tests yet.
+
+## CDN and caching
+
+DigitalOcean App Platform serves the app through Cloudflare, so badges are cached at the edge.
+
+- `/b/*` (static badges): `max-age` 1 day, `s-maxage` 7 days, stale-while-revalidate and stale-if-error.
+- `/s/*` (live data): `max-age` 5 min, `s-maxage` 1 hour.
+- Every response has an `ETag`, and `If-None-Match` returns `304`, so README proxies such as GitHub's camo revalidate cheaply.
+- Verify with `curl -sI https://badge.daywalker.dev/b/pill/a/b.svg` and look for `cf-cache-status: HIT`.
+
+See `ROADMAP.md` for planned reliability and feature work.
