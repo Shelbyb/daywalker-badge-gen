@@ -68,6 +68,8 @@ export interface StyleOut {
   clip: string;
   /** Extra width reserved around the shape (shadows, glows). Default 0. */
   pad?: number;
+  /** Extra CSS appended to the SVG <style> (e.g. dark-mode tweaks). */
+  css?: string;
 }
 
 export type Renderer = (spec: BadgeSpec) => StyleOut & { width: number };

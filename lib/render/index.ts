@@ -49,7 +49,7 @@ export function renderBadge(spec: BadgeSpec): string {
   const inner = out.clip ? `<g clip-path="url(#${uid})">${content}</g>` : content;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">` +
-    `<title>${label}</title><style>${themeCss(spec.theme)}${anim.css}</style>` +
+    `<title>${label}</title><style>${themeCss(spec.theme)}${out.css ?? ""}${anim.css}</style>` +
     (clip ? `<defs>${clip}</defs>` : "") +
     `<g transform="translate(${pad} ${pad})">${inner}</g></svg>`
   );

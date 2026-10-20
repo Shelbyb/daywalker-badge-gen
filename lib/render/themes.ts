@@ -9,3 +9,10 @@ export function themeCss(theme: Theme): string {
   if (theme === "dark") return `svg{${DARK}}`;
   return `svg{${LIGHT}}@media (prefers-color-scheme:dark){svg{${DARK}}}`;
 }
+
+/** CSS declarations (e.g. "--x:#fff") that differ between light and dark, honouring a forced theme. */
+export function themed(theme: Theme, light: string, dark: string): string {
+  if (theme === "light") return `svg{${light}}`;
+  if (theme === "dark") return `svg{${dark}}`;
+  return `svg{${light}}@media (prefers-color-scheme:dark){svg{${dark}}}`;
+}
