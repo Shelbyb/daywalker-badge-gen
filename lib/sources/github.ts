@@ -12,7 +12,7 @@ interface Repo {
   subscribers_count?: number;
 }
 
-const METRICS = ["stars", "forks", "issues", "license", "language", "last-commit", "release"] as const;
+const METRICS = ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions"] as const;
 
 function ago(iso: string): string {
   const d = Math.max(0, Date.now() - new Date(iso).getTime()) / 1000;
@@ -30,6 +30,7 @@ export const github: Source = {
     const [owner, repo] = args;
     if (!owner || !repo || !/^[\w.-]+$/.test(owner) || !/^[\w.-]+$/.test(repo)) throw new SourceError("use /s/github/<metric>/<owner>/<repo>");
     const base = `https://api.github.com/repos/${owner}/${repo}`;
+    if (metric === "actions") return actionsStatus(base, args[2]);
     if (metric === "release") {
       const r = (await cachedApi(`${base}/releases/latest`, true)) as { tag_name: string };
       return { label: "release", value: r.tag_name, color: "#0969da", icon: "github" };
@@ -37,9 +38,9 @@ export const github: Source = {
     const r = (await cachedApi(base, true)) as Repo;
     switch (metric) {
       case "stars":
-        return { label: "stars", value: compact(r.stargazers_count), color: "#f59f00", icon: "github" };
+        return { label: "stars", value: compact(r.stargazers_count), numeric: r.stargazers_count, color: "#f59f00", icon: "github" };
       case "forks":
-        return { label: "forks", value: compact(r.forks_count), color: "#0969da", icon: "github" };
+        return { label: "forks", value: compact(r.forks_count), numeric: r.forks_count, color: "#0969da", icon: "github" };
       case "issues":
         return { label: "issues", value: compact(r.open_issues_count), color: r.open_issues_count ? "#e8590c" : "#2ea44f" };
       case "license":
@@ -53,3 +54,25 @@ export const github: Source = {
     }
   },
 };
+
+interface Runs {
+  workflow_runs: { status: string; conclusion: string | null }[];
+}
+
+/** /s/github/actions/<owner>/<repo>[/<workflow-file.yml>] : latest run on any branch (or that workflow). */
+async function actionsStatus(base: string, workflow?: string) {
+  if (workflow && !/^[\w.-]+\.ya?ml$/.test(workflow)) throw new SourceError("workflow must be a .yml file name");
+  const url = workflow ? `${base}/actions/workflows/${workflow}/runs?per_page=1` : `${base}/actions/runs?per_page=1`;
+  const run = ((await cachedApi(url, true)) as Runs).workflow_runs[0];
+  if (!run) return { label: "build", value: "no runs", color: "#9ca3af", icon: "githubactions" };
+  if (run.status !== "completed") return { label: "build", value: "running", color: "#f59f00", icon: "githubactions" };
+  const map: Record<string, [string, string]> = {
+    success: ["passing", "#2ea44f"],
+    failure: ["failing", "#e03131"],
+    cancelled: ["cancelled", "#9ca3af"],
+    timed_out: ["timed out", "#e8590c"],
+    skipped: ["skipped", "#9ca3af"],
+  };
+  const [value, color] = map[run.conclusion ?? ""] ?? [run.conclusion ?? "unknown", "#9ca3af"];
+  return { label: "build", value, color, icon: "githubactions" };
+}

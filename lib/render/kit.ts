@@ -110,7 +110,7 @@ export function content(c: Cell, o: ContentOpts): string {
   if (c.iconPath) {
     const s = iconSize / 24;
     const iy = o.y - o.size * 0.5 - iconSize / 2 + o.size * 0.1;
-    parts.push(`<path d="${c.iconPath}" transform="translate(${c.x + c.iconX} ${round(iy)}) scale(${round(s)})" ${paint("fill", fill)}/>`);
+    parts.push(`<path d="${c.iconPath}" transform="translate(${c.x + c.iconX} ${round(iy)}) scale(${round(s)})" ${paint("fill", c.seg.iconColor ?? fill)}/>`);
   }
   if (c.text) {
     const fam = o.mono ? MONO : FONT;

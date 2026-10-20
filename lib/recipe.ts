@@ -1,4 +1,5 @@
 import { parseColor } from "@/lib/render/colors";
+import { scaleColor, scaleFromQuery } from "@/lib/render/scale";
 import { ANIMATIONS, STYLE_IDS, THEMES } from "@/lib/render/types";
 import type { Animation, BadgeSpec, Segment, StyleId, Theme } from "@/lib/render/types";
 
@@ -43,7 +44,7 @@ export function parseRecipe(style: string, parts: string[], q: Query): BadgeSpec
 }
 
 /** Builds a spec from already-decoded texts plus the option query params. */
-export function applyOptions(style: StyleId, texts: string[], q: Query): BadgeSpec {
+export function applyOptions(style: StyleId, texts: string[], q: Query, numeric?: number): BadgeSpec {
   const colors = list(q.get("c"));
   const icons = list(q.get("i"));
   const series = list(q.get("s"))
@@ -53,13 +54,26 @@ export function applyOptions(style: StyleId, texts: string[], q: Query): BadgeSp
 
   const segments: Segment[] = texts.slice(0, LIMITS.segments).map((raw, idx) => {
     const seg: Segment = { text: raw.slice(0, LIMITS.text) };
-    const color = parseColor(colors[idx]);
+    // `lc` is a readable alias for the first segment's colour (label colour).
+    const color = parseColor(colors[idx]) ?? (idx === 0 ? parseColor(q.get("lc")) : undefined);
     if (color) seg.color = color;
+    const ic = parseColor(q.get("ic"));
+    if (ic) seg.iconColor = ic;
     const icon = icons[idx]?.toLowerCase();
     if (icon && /^[a-z0-9]{1,40}$/.test(icon)) seg.icon = icon;
     if (idx === texts.length - 1 && series.length > 1) seg.series = series;
     return seg;
   });
+
+  // Colour the last segment by value (ts/tc thresholds) unless it was coloured explicitly.
+  const scale = scaleFromQuery(q);
+  const last = segments[segments.length - 1];
+  if (scale && last && !last.color && segments.length > 1) {
+    const raw = last.text.replace(/%$/, "");
+    const value = numeric ?? (/^[-+]?\d*\.?\d+$/.test(raw) ? Number(raw) : NaN);
+    const c = scaleColor(value, scale.t, scale.c);
+    if (c) last.color = c;
+  }
 
   const t = q.get("t") ?? "auto";
   const a = q.get("a") ?? "none";
@@ -79,6 +93,8 @@ export function optionsQuery(spec: BadgeSpec): URLSearchParams {
   if (colors.some(Boolean)) params.set("c", colors.join(","));
   const icons = spec.segments.map((s) => s.icon ?? "");
   if (icons.some(Boolean)) params.set("i", icons.join(","));
+  const ic = spec.segments.find((s) => s.iconColor)?.iconColor;
+  if (ic) params.set("ic", ic.slice(1));
   const series = spec.segments.at(-1)?.series;
   if (series?.length) params.set("s", series.join(","));
   if (spec.theme !== "auto") params.set("t", spec.theme);

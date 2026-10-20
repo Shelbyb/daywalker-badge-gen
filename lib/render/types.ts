@@ -24,6 +24,8 @@ export interface Segment {
   color?: string;
   /** simple-icons slug, e.g. "github". */
   icon?: string;
+  /** Overrides the icon colour (defaults to the text colour). */
+  iconColor?: string;
   /** Renders an inline sparkline after the text. */
   series?: number[];
 }

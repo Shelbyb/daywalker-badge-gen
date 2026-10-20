@@ -8,11 +8,14 @@ import { SnippetTabs } from "./SnippetTabs";
 import { StylePicker } from "./StylePicker";
 
 type Mode = "static" | "live";
-type SourceId = "github" | "npm" | "json" | "series";
+type SourceId = "github" | "npm" | "pypi" | "crates" | "codecov" | "json" | "series";
 
 const SOURCE_HELP: Record<SourceId, { metrics: string[]; argsHint: string }> = {
-  github: { metrics: ["stars", "forks", "issues", "license", "language", "last-commit", "release"], argsHint: "owner/repo" },
+  github: { metrics: ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions"], argsHint: "owner/repo (actions: owner/repo/workflow.yml)" },
   npm: { metrics: ["version", "downloads", "license", "types"], argsHint: "package or @scope/package" },
+  pypi: { metrics: ["version", "license", "python", "downloads"], argsHint: "package" },
+  crates: { metrics: ["version", "downloads", "recent", "license"], argsHint: "crate" },
+  codecov: { metrics: ["coverage"], argsHint: "owner/repo" },
   json: { metrics: [], argsHint: "" },
   series: { metrics: [], argsHint: "" },
 };
@@ -29,6 +32,8 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
   const [jsonUrl, setJsonUrl] = useState("");
   const [jsonPath, setJsonPath] = useState("$.version");
   const [seriesText, setSeriesText] = useState("");
+  const [scaleT, setScaleT] = useState("");
+  const [scaleC, setScaleC] = useState("");
 
   const staticPath = useMemo(() => specToPath(spec), [spec]);
 
@@ -49,7 +54,10 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
     return `${p}?${q}`;
   }, [spec, source, metric, args, jsonUrl, jsonPath, seriesText]);
 
-  const path = mode === "static" ? staticPath : livePath;
+  const base = mode === "static" ? staticPath : livePath;
+  // Colour by value: only added when both fields look usable (n thresholds, n+1 colours).
+  const scaleOk = scaleT.trim() !== "" && scaleC.split(",").length === scaleT.split(",").length + 1;
+  const path = scaleOk ? `${base}${base.includes("?") ? "&" : "?"}${new URLSearchParams({ ts: scaleT.replace(/\s/g, ""), tc: scaleC.replace(/\s/g, "").replace(/#/g, "") })}` : base;
 
   // Keep the URL shareable: the full recipe lives in ?p=
   useEffect(() => {
@@ -181,7 +189,7 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
                   <input className={input} value={metric} onChange={(e) => setMetric(e.target.value)} />
                 </div>
               )}
-              {(source === "github" || source === "npm") && (
+              {source !== "json" && source !== "series" && (
                 <div>
                   <label className={label}>{SOURCE_HELP[source].argsHint}</label>
                   <input className={input} value={args} onChange={(e) => setArgs(e.target.value)} />
@@ -230,6 +238,28 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
               </select>
             </div>
           </div>
+          <div>
+            <label className={label}>Icon colour (optional)</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="color"
+                className="h-[34px] w-12 rounded-lg border border-line bg-surface p-0.5"
+                value={spec.segments.find((x) => x.iconColor)?.iconColor ?? "#ffffff"}
+                onChange={(e) => setSpec((s) => ({ ...s, segments: s.segments.map((x) => ({ ...x, iconColor: e.target.value })) }))}
+              />
+              <button className="text-xs text-muted hover:text-foreground" onClick={() => setSpec((s) => ({ ...s, segments: s.segments.map((x) => ({ ...x, iconColor: undefined })) }))}>
+                reset
+              </button>
+            </div>
+          </div>
+          <details>
+            <summary className="cursor-pointer text-xs font-medium text-muted">Colour by value</summary>
+            <div className="mt-2 space-y-2">
+              <input className={input} placeholder="thresholds: 50,80" value={scaleT} onChange={(e) => setScaleT(e.target.value)} />
+              <input className={input} placeholder="colours (one more than thresholds): red,orange,green" value={scaleC} onChange={(e) => setScaleC(e.target.value)} />
+              <p className="text-xs text-muted">Below 50 is red, 50 to 79 orange, 80 and up green. Applies to the last value when it is a number.</p>
+            </div>
+          </details>
           <div>
             <label className={label}>Link (optional)</label>
             <input className={input} placeholder="https://…" value={spec.link ?? ""} onChange={(e) => patch({ link: e.target.value || undefined })} />

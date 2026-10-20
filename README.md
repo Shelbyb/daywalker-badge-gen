@@ -25,12 +25,19 @@ Static: `/b/<style>/<label>/<value>[/<value>…].svg`
 | `s` | sparkline numbers on the last segment, e.g. `2,4,3,6` |
 | `t` | `light`, `dark` or `auto` (default) |
 | `a` | `pulse`, `shimmer` or `blink` |
+| `lc` | label colour (same as the first value of `c`) |
+| `ic` | icon colour, applied to every icon |
+| `ts`, `tc` | colour by value: thresholds `50,80` and one more colour than thresholds `red,orange,green` |
 
 Text: `_` is a space, `__` is a literal underscore.
 
 Live: `/s/<source>/<metric>/<args…>?style=pill`
 
 - `/s/github/stars|forks|issues|license|language|last-commit|release/<owner>/<repo>`
+- `/s/github/actions/<owner>/<repo>[/<workflow.yml>]` latest workflow run status
+- `/s/pypi/version|license|python|downloads/<package>`
+- `/s/crates/version|downloads|recent|license/<crate>`
+- `/s/codecov/coverage/<owner>/<repo>` (built-in red to green coverage scale)
 - `/s/npm/version|downloads|license|types/<package>`
 - `/s/json/<label>?url=<https url>&path=$.a.b`
 - `/s/series/<label>?v=1,4,2,6`

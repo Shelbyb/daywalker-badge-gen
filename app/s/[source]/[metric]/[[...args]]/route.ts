@@ -28,7 +28,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/s/[source]/[metr
     result = { label: metric.replace(/_/g, " "), value: msg.slice(0, 28), color: "#9ca3af" };
   }
 
-  const spec = applyOptions(style, [result.label, result.value], q);
+  const spec = applyOptions(style, [result.label, result.value], q, result.numeric);
   const [label, value] = spec.segments;
   if (!label.icon && result.icon && ok) label.icon = result.icon;
   if (!value.color && result.color) value.color = result.color;

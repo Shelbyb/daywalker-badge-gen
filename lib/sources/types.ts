@@ -5,6 +5,8 @@ export interface SourceResult {
   color?: string;
   series?: number[];
   icon?: string;
+  /** Raw number behind `value`, used for colour scales (?ts=…&tc=…). */
+  numeric?: number;
 }
 
 export interface SourceContext {
