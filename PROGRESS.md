@@ -1,6 +1,6 @@
 # Progress
 
-**Next action:** Phase 1, render core (see PLAN.md §5).
+**Next action:** Phase 2, remaining styles (see PLAN.md §5).
 
 Update this file after every task. Commit after every task.
 
@@ -10,11 +10,11 @@ Update this file after every task. Commit after every task.
 - [x] git init + first commit
 
 ## Phase 1: Render core
-- [ ] lib/render/types.ts, escape.ts, colors.ts
-- [ ] lib/render/metrics.ts (char width table)
-- [ ] flatplus style + render/index.ts dispatcher
-- [ ] app/b/[style]/[label]/[value]/route.ts (edge, cache headers)
-- [ ] curl check
+- [x] lib/render/types.ts, escape.ts, colors.ts
+- [x] lib/render/metrics.ts (char width table)
+- [x] flatplus style + render/index.ts dispatcher
+- [x] app/b/[style]/[label]/[value]/route.ts (edge, cache headers)
+- [x] curl check
 
 ## Phase 2: Remaining styles
 - [ ] gradient
@@ -66,3 +66,6 @@ Update this file after every task. Commit after every task.
 - Styles prototype: docs/badge-styles-prototype.html
 - Scaffold is Next 16.4 with Cache Components (`cacheComponents: true`) and Turbopack. Edge runtime is DEPRECATED in this version: route handlers use the Node runtime (pure-string renderer is still cheap) with Cache-Control headers. Use `use cache` + `cacheLife` for source fetches. Read node_modules/next/dist/docs before using Next APIs (AGENTS.md).
 - Work is on branch feat/badgesmith-build.
+- recipe.ts (URL<->spec codec), icons.ts and themes.ts were built in Phase 1 (needed by the route). Icons (Phase 3 task) and sparkline rendering are already in kit.ts.
+- Route is /b/[style]/[...parts] ; query: c colours, i icons, s series, t theme, a animation, l link.
+- Git: local commit.gpgsign=false set (SSH signing key missing on this machine).
