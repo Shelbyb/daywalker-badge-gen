@@ -39,7 +39,11 @@ export function parseRecipe(style: string, parts: string[], q: Query): BadgeSpec
     .slice(0, LIMITS.segments)
     .map(decodeText);
   if (texts.length < 1) return null;
+  return applyOptions(style, texts, q);
+}
 
+/** Builds a spec from already-decoded texts plus the option query params. */
+export function applyOptions(style: StyleId, texts: string[], q: Query): BadgeSpec {
   const colors = list(q.get("c"));
   const icons = list(q.get("i"));
   const series = list(q.get("s"))
@@ -47,8 +51,8 @@ export function parseRecipe(style: string, parts: string[], q: Query): BadgeSpec
     .filter((n) => Number.isFinite(n))
     .slice(0, LIMITS.series);
 
-  const segments: Segment[] = texts.map((text, idx) => {
-    const seg: Segment = { text };
+  const segments: Segment[] = texts.slice(0, LIMITS.segments).map((raw, idx) => {
+    const seg: Segment = { text: raw.slice(0, LIMITS.text) };
     const color = parseColor(colors[idx]);
     if (color) seg.color = color;
     const icon = icons[idx]?.toLowerCase();
@@ -68,8 +72,8 @@ export function parseRecipe(style: string, parts: string[], q: Query): BadgeSpec
   };
 }
 
-/** spec -> relative URL of the SVG endpoint (inverse of parseRecipe). */
-export function specToPath(spec: BadgeSpec): string {
+/** Option query params (c, i, s, t, a) shared by the /b and /s endpoints. */
+export function optionsQuery(spec: BadgeSpec): URLSearchParams {
   const params = new URLSearchParams();
   const colors = spec.segments.map((s) => s.color?.slice(1) ?? "");
   if (colors.some(Boolean)) params.set("c", colors.join(","));
@@ -79,7 +83,12 @@ export function specToPath(spec: BadgeSpec): string {
   if (series?.length) params.set("s", series.join(","));
   if (spec.theme !== "auto") params.set("t", spec.theme);
   if (spec.animate !== "none") params.set("a", spec.animate);
+  return params;
+}
+
+/** spec -> relative URL of the SVG endpoint (inverse of parseRecipe). */
+export function specToPath(spec: BadgeSpec): string {
   const path = `/b/${spec.style}/${spec.segments.map((s) => encodeText(s.text) || "-").join("/")}.svg`;
-  const qs = params.toString();
+  const qs = optionsQuery(spec).toString();
   return qs ? `${path}?${qs}` : path;
 }

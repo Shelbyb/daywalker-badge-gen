@@ -1,0 +1,63 @@
+import { cacheLife } from "next/cache";
+import { SourceError } from "./types";
+
+const MAX_BYTES = 1_000_000;
+
+async function readJson(res: Response): Promise<unknown> {
+  const text = await res.text();
+  if (text.length > MAX_BYTES) throw new SourceError("response too large");
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new SourceError("not json");
+  }
+}
+
+/** Cached GET of a trusted JSON API (GitHub, npm). Revalidates hourly. */
+export async function cachedApi(url: string, github = false): Promise<unknown> {
+  "use cache";
+  cacheLife("hours");
+  const headers: Record<string, string> = { Accept: "application/json", "User-Agent": "badgesmith" };
+  if (github && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(5000) });
+  if (res.status === 404) throw new SourceError("not found");
+  if (!res.ok) throw new SourceError(`upstream ${res.status}`);
+  return readJson(res);
+}
+
+/** Hosts we refuse to fetch for user-supplied URLs (basic SSRF guard). */
+export function assertPublicUrl(raw: string): URL {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    throw new SourceError("bad url");
+  }
+  const h = u.hostname.toLowerCase();
+  const blockedSuffix = [".local", ".internal", ".localhost", ".lan", ".home", ".corp"];
+  if (
+    u.protocol !== "https:" ||
+    (u.port && u.port !== "443") ||
+    u.username ||
+    u.password ||
+    !h.includes(".") ||
+    /^[\d.]+$/.test(h) ||
+    h.includes(":") ||
+    h.startsWith("[") ||
+    h === "localhost" ||
+    blockedSuffix.some((s) => h.endsWith(s))
+  ) {
+    throw new SourceError("url not allowed");
+  }
+  return u;
+}
+
+/** Cached fetch of a user-supplied public JSON URL. No redirects, 1 MB cap, 5 s timeout. */
+export async function cachedPublicJson(raw: string): Promise<unknown> {
+  "use cache";
+  cacheLife("minutes");
+  const u = assertPublicUrl(raw);
+  const res = await fetch(u, { redirect: "error", headers: { Accept: "application/json", "User-Agent": "badgesmith" }, signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new SourceError(`upstream ${res.status}`);
+  return readJson(res);
+}

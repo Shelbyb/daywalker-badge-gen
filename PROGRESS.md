@@ -1,6 +1,6 @@
 # Progress
 
-**Next action:** Phase 4, animation (lib/render/animate.ts, hook in index.ts) and sparkline check (sparkline is already drawn by kit.content).
+**Next action:** Phase 6, editor UI (app/editor + components/editor). recipe.ts codec already exists.
 
 Update this file after every task. Commit after every task.
 
@@ -33,16 +33,16 @@ Update this file after every task. Commit after every task.
 - [x] N-segment stacks
 
 ## Phase 4: Animation and sparkline
-- [ ] pulse / shimmer / blink
-- [ ] sparkline segment
+- [x] pulse / shimmer / blink
+- [x] sparkline segment
 
 ## Phase 5: Sources
-- [ ] Source interface + static
-- [ ] github
-- [ ] npm
-- [ ] json-path evaluator + source
-- [ ] series source
-- [ ] app/s/[source]/[...args]/route.ts with revalidate
+- [x] Source interface + static
+- [x] github
+- [x] npm
+- [x] json-path evaluator + source
+- [x] series source
+- [x] app/s/[source]/[...args]/route.ts with revalidate
 
 ## Phase 6: Editor UI
 - [ ] recipe.ts codec (URL <-> BadgeSpec)
@@ -70,3 +70,6 @@ Update this file after every task. Commit after every task.
 - Route is /b/[style]/[...parts] ; query: c colours, i icons, s series, t theme, a animation, l link.
 - Git: local commit.gpgsign=false set (SSH signing key missing on this machine).
 - Phase 3 features (themes, icons, N-segment stacks) landed in Phases 1-2 via kit.ts/themes.ts. Home page currently is a style gallery using <img> tags.
+- Sources route: /s/[source]/[metric]/[[...args]] with ?style= plus the usual c/i/s/t/a options. json source blocks non-public URLs (https only, no IPs/localhost, no redirects); DNS-rebinding not handled, fine for a hosted service behind a platform firewall, note for README.
+- Animations are CSS (not SMIL) so prefers-reduced-motion is honoured.
+- After adding new route files, restart `next dev` (HMR missed a new export once).
