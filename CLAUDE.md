@@ -1,0 +1,9 @@
+# Badgesmith: instructions for any session
+
+1. Read `PLAN.md` (design, types, layout), then `PROGRESS.md`.
+2. Continue from the "Next action" line. Do one task at a time.
+3. After each task: tick its box in `PROGRESS.md`, update "Next action", and `git commit`.
+4. No tests (user decision). Prefer Server Components, Suspense for independent slow widgets, edge route handlers for SVG.
+5. Keep all user text XML-escaped in the renderer. Never interpolate raw input into SVG.
+
+6. This is Next 16: read node_modules/next/dist/docs before using Next APIs (see AGENTS.md). Edge runtime is deprecated, use Node route handlers.

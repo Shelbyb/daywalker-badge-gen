@@ -1,0 +1,68 @@
+# Progress
+
+**Next action:** Phase 1, render core (see PLAN.md §5).
+
+Update this file after every task. Commit after every task.
+
+## Phase 0: Scaffold
+- [x] create-next-app (TS, Tailwind v4, App Router, pnpm)
+- [x] strict tsconfig, Tailwind theme tokens, base layout
+- [x] git init + first commit
+
+## Phase 1: Render core
+- [ ] lib/render/types.ts, escape.ts, colors.ts
+- [ ] lib/render/metrics.ts (char width table)
+- [ ] flatplus style + render/index.ts dispatcher
+- [ ] app/b/[style]/[label]/[value]/route.ts (edge, cache headers)
+- [ ] curl check
+
+## Phase 2: Remaining styles
+- [ ] gradient
+- [ ] outline
+- [ ] pill
+- [ ] glossy
+- [ ] neon
+- [ ] retro
+- [ ] minimal
+- [ ] ribbon
+- [ ] terminal
+
+## Phase 3: Themes, icons, stacks
+- [ ] light/dark/auto
+- [ ] simple-icons icon-first badges
+- [ ] N-segment stacks
+
+## Phase 4: Animation and sparkline
+- [ ] pulse / shimmer / blink
+- [ ] sparkline segment
+
+## Phase 5: Sources
+- [ ] Source interface + static
+- [ ] github
+- [ ] npm
+- [ ] json-path evaluator + source
+- [ ] series source
+- [ ] app/s/[source]/[...args]/route.ts with revalidate
+
+## Phase 6: Editor UI
+- [ ] recipe.ts codec (URL <-> BadgeSpec)
+- [ ] editor client island + live preview
+- [ ] snippets.ts + copy tabs (md / html / url / react)
+
+## Phase 7: Catalogue and boards
+- [ ] streamed catalogue with Suspense skeletons
+- [ ] catalogue detail pages (generateStaticParams)
+- [ ] boards (localStorage + JSON export)
+
+## Phase 8: Polish
+- [ ] landing page showing all styles
+- [ ] OG image, robots, sitemap
+- [ ] a11y pass on SVG output
+- [ ] README + deploy config
+
+## Decisions log
+- Name: Badgesmith (working title).
+- No tests for now (user decision).
+- Styles prototype: docs/badge-styles-prototype.html
+- Scaffold is Next 16.4 with Cache Components (`cacheComponents: true`) and Turbopack. Edge runtime is DEPRECATED in this version: route handlers use the Node runtime (pure-string renderer is still cheap) with Cache-Control headers. Use `use cache` + `cacheLife` for source fetches. Read node_modules/next/dist/docs before using Next APIs (AGENTS.md).
+- Work is on branch feat/badgesmith-build.
