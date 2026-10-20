@@ -1,4 +1,5 @@
 import { esc } from "./escape";
+import { animation } from "./animate";
 import { specId } from "./kit";
 import { themeCss } from "./themes";
 import { flatplus } from "./styles/flatplus";
@@ -42,11 +43,13 @@ export function renderBadge(spec: BadgeSpec): string {
   const H = out.height + pad * 2;
   const uid = specId(spec);
   const label = esc(describe(spec));
+  const anim = animation(spec.animate, uid, out.width, out.height);
   const clip = out.clip ? `<clipPath id="${uid}">${out.clip}</clipPath>` : "";
-  const inner = out.clip ? `<g clip-path="url(#${uid})">${out.body}</g>` : out.body;
+  const content = anim.wrap(out.body) + anim.overlay;
+  const inner = out.clip ? `<g clip-path="url(#${uid})">${content}</g>` : content;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">` +
-    `<title>${label}</title><style>${themeCss(spec.theme)}</style>` +
+    `<title>${label}</title><style>${themeCss(spec.theme)}${anim.css}</style>` +
     (clip ? `<defs>${clip}</defs>` : "") +
     `<g transform="translate(${pad} ${pad})">${inner}</g></svg>`
   );
