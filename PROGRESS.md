@@ -1,6 +1,6 @@
 # Progress
 
-**Next action:** Phase 6, editor UI (app/editor + components/editor). recipe.ts codec already exists.
+**Next action:** Phase 7, catalogue (app/catalogue, streamed + generateStaticParams detail pages) and boards (localStorage + JSON export).
 
 Update this file after every task. Commit after every task.
 
@@ -45,9 +45,9 @@ Update this file after every task. Commit after every task.
 - [x] app/s/[source]/[...args]/route.ts with revalidate
 
 ## Phase 6: Editor UI
-- [ ] recipe.ts codec (URL <-> BadgeSpec)
-- [ ] editor client island + live preview
-- [ ] snippets.ts + copy tabs (md / html / url / react)
+- [x] recipe.ts codec (URL <-> BadgeSpec)
+- [x] editor client island + live preview
+- [x] snippets.ts + copy tabs (md / html / url / react)
 
 ## Phase 7: Catalogue and boards
 - [ ] streamed catalogue with Suspense skeletons
