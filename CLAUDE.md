@@ -7,3 +7,4 @@
 5. Keep all user text XML-escaped in the renderer. Never interpolate raw input into SVG.
 
 6. This is Next 16: read node_modules/next/dist/docs before using Next APIs (see AGENTS.md). Edge runtime is deprecated, use Node route handlers.
+7. Keep session context under ~200k tokens; subagents (same model, 200k max) are allowed for bulk, self-contained work.

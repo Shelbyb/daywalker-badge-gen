@@ -1,6 +1,6 @@
 # Progress
 
-**Next action:** Phase 2, remaining styles (see PLAN.md §5).
+**Next action:** Phase 4, animation (lib/render/animate.ts, hook in index.ts) and sparkline check (sparkline is already drawn by kit.content).
 
 Update this file after every task. Commit after every task.
 
@@ -17,20 +17,20 @@ Update this file after every task. Commit after every task.
 - [x] curl check
 
 ## Phase 2: Remaining styles
-- [ ] gradient
-- [ ] outline
-- [ ] pill
-- [ ] glossy
-- [ ] neon
-- [ ] retro
-- [ ] minimal
-- [ ] ribbon
-- [ ] terminal
+- [x] gradient
+- [x] outline
+- [x] pill
+- [x] glossy
+- [x] neon
+- [x] retro
+- [x] minimal
+- [x] ribbon
+- [x] terminal
 
 ## Phase 3: Themes, icons, stacks
-- [ ] light/dark/auto
-- [ ] simple-icons icon-first badges
-- [ ] N-segment stacks
+- [x] light/dark/auto
+- [x] simple-icons icon-first badges
+- [x] N-segment stacks
 
 ## Phase 4: Animation and sparkline
 - [ ] pulse / shimmer / blink
@@ -69,3 +69,4 @@ Update this file after every task. Commit after every task.
 - recipe.ts (URL<->spec codec), icons.ts and themes.ts were built in Phase 1 (needed by the route). Icons (Phase 3 task) and sparkline rendering are already in kit.ts.
 - Route is /b/[style]/[...parts] ; query: c colours, i icons, s series, t theme, a animation, l link.
 - Git: local commit.gpgsign=false set (SSH signing key missing on this machine).
+- Phase 3 features (themes, icons, N-segment stacks) landed in Phases 1-2 via kit.ts/themes.ts. Home page currently is a style gallery using <img> tags.

@@ -4,6 +4,22 @@ import { inkFor } from "./colors";
 import { textWidth } from "./metrics";
 import type { BadgeSpec, Cell, Layout } from "./types";
 
+export function hash(s: string): string {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+/** Stable id for a spec, used to namespace SVG ids so inline badges never collide. */
+export function specId(spec: BadgeSpec): string {
+  return "b" + hash(JSON.stringify(spec));
+}
+
+/** First explicitly chosen colour in the badge, else `fallback`. Styles use it as the accent. */
+export function accentOf(spec: BadgeSpec, fallback = "#0969da"): string {
+  return spec.segments.find((s) => s.color)?.color ?? fallback;
+}
+
 export const FONT = "Verdana,'DejaVu Sans',sans-serif";
 export const MONO = "Menlo,Consolas,'DejaVu Sans Mono',monospace";
 

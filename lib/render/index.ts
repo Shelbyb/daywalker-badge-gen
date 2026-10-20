@@ -1,17 +1,30 @@
 import { esc } from "./escape";
+import { specId } from "./kit";
 import { themeCss } from "./themes";
 import { flatplus } from "./styles/flatplus";
+import { gradient } from "./styles/gradient";
+import { outline } from "./styles/outline";
+import { pill } from "./styles/pill";
+import { glossy } from "./styles/glossy";
+import { neon } from "./styles/neon";
+import { retro } from "./styles/retro";
+import { minimal } from "./styles/minimal";
+import { ribbon } from "./styles/ribbon";
+import { terminal } from "./styles/terminal";
 import type { BadgeSpec, Renderer, StyleId } from "./types";
 
 export const RENDERERS: Partial<Record<StyleId, Renderer>> = {
   flatplus,
+  gradient,
+  outline,
+  pill,
+  glossy,
+  neon,
+  retro,
+  minimal,
+  ribbon,
+  terminal,
 };
-
-function hash(s: string): string {
-  let h = 5381;
-  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-  return (h >>> 0).toString(36);
-}
 
 export function describe(spec: BadgeSpec): string {
   return spec.segments
@@ -27,7 +40,7 @@ export function renderBadge(spec: BadgeSpec): string {
   const pad = out.pad ?? 0;
   const W = out.width + pad * 2;
   const H = out.height + pad * 2;
-  const uid = "b" + hash(JSON.stringify(spec));
+  const uid = specId(spec);
   const label = esc(describe(spec));
   const clip = out.clip ? `<clipPath id="${uid}">${out.clip}</clipPath>` : "";
   const inner = out.clip ? `<g clip-path="url(#${uid})">${out.body}</g>` : out.body;
