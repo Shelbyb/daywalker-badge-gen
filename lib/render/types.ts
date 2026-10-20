@@ -48,7 +48,9 @@ export interface Cell {
   textW: number;
   /** Text offset from cell.x. */
   textX: number;
-  iconPath?: string;
+  icon?: { w: number; h: number; paths: { d: string; o?: number }[] };
+  /** Drawn icon size in px. */
+  iconW: number;
   iconX: number;
   sparkX: number;
   /** Background colour of this cell: hex or a `var(--…)` token. */

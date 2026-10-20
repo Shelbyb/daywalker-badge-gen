@@ -1,4 +1,4 @@
-import { getIcon } from "@/lib/icons";
+import { resolveIcon } from "@/lib/icons";
 import { esc } from "./escape";
 import { inkFor } from "./colors";
 import { textWidth } from "./metrics";
@@ -55,11 +55,13 @@ export function layout(spec: BadgeSpec, o: LayoutOpts): Layout {
   let x = o.offset ?? 0;
   const cells: Cell[] = spec.segments.map((seg, index) => {
     const text = o.upper ? seg.text.toUpperCase() : seg.text;
-    const icon = seg.icon ? getIcon(seg.icon) : undefined;
+    const icon = seg.icon ? resolveIcon(seg.icon) : undefined;
+    // Keep height fixed, let width follow the glyph's aspect ratio (within sane bounds).
+    const iconW = icon ? Math.round(Math.min(iconSize * 1.7, Math.max(iconSize * 0.6, (iconSize * icon.w) / icon.h))) : 0;
     const textW = text ? textWidth(text, o.size, { bold: o.bold, mono: o.mono, spacing: o.spacing }) : 0;
     let inner = 0;
     const iconX = o.padX;
-    if (icon) inner += iconSize + (text || seg.series ? ICON_GAP : 0);
+    if (icon) inner += iconW + (text || seg.series ? ICON_GAP : 0);
     const textX = o.padX + inner;
     inner += textW;
     const sparkX = o.padX + inner + (textW ? ICON_GAP + 1 : 0);
@@ -73,7 +75,8 @@ export function layout(spec: BadgeSpec, o: LayoutOpts): Layout {
       w,
       textW,
       textX,
-      iconPath: icon?.path,
+      icon,
+      iconW,
       iconX,
       sparkX,
       bg,
@@ -107,10 +110,18 @@ export function content(c: Cell, o: ContentOpts): string {
   const fill = o.fill ?? c.ink;
   const parts: string[] = [];
   const iconSize = Math.round(o.size * 1.15);
-  if (c.iconPath) {
-    const s = iconSize / 24;
-    const iy = o.y - o.size * 0.5 - iconSize / 2 + o.size * 0.1;
-    parts.push(`<path d="${c.iconPath}" transform="translate(${c.x + c.iconX} ${round(iy)}) scale(${round(s)})" ${paint("fill", c.seg.iconColor ?? fill)}/>`);
+  if (c.icon) {
+    const { w, h, paths } = c.icon;
+    const s = Math.min(iconSize / h, c.iconW / w);
+    const drawnH = h * s;
+    const iy = o.y - o.size * 0.5 - drawnH / 2 + o.size * 0.1;
+    const ix = c.x + c.iconX + (c.iconW - w * s) / 2;
+    const ifill = paint("fill", c.seg.iconColor ?? fill);
+    parts.push(
+      `<g transform="translate(${round(ix)} ${round(iy)}) scale(${round(s * 1000) / 1000})" ${ifill}>` +
+        paths.map((p) => `<path d="${p.d}"${p.o ? ` opacity="${p.o}"` : ""}/>`).join("") +
+        `</g>`,
+    );
   }
   if (c.text) {
     const fam = o.mono ? MONO : FONT;

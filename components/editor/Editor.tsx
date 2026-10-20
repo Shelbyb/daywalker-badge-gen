@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { LIMITS, optionsQuery, specToPath } from "@/lib/recipe";
 import { ANIMATIONS, THEMES, type BadgeSpec, type Segment } from "@/lib/render/types";
+import { IconPicker } from "./IconPicker";
 import { SaveToBoard } from "./SaveToBoard";
 import { SnippetTabs } from "./SnippetTabs";
 import { StylePicker } from "./StylePicker";
@@ -134,7 +135,7 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
                     )}
                   </div>
                   <div className="col-span-2">
-                    <input className={input} placeholder="icon slug (github, react, …)" value={seg.icon ?? ""} onChange={(e) => patchSeg(i, { icon: e.target.value.trim().toLowerCase() || undefined })} />
+                    <IconPicker className={input} value={seg.icon ?? ""} onChange={(icon) => patchSeg(i, { icon })} />
                   </div>
                 </div>
               ))}
