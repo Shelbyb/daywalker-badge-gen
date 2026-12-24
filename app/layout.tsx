@@ -66,6 +66,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <div className="flex-1">{children}</div>
+        <footer className="border-t border-line py-6 text-center text-sm text-muted">
+          <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+          <span className="mx-2">·</span>
+          <Link href="/terms" className="hover:text-foreground">Terms</Link>
+        </footer>
       </body>
     </html>
   );

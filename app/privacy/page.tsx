@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy Policy" };
+
+export default function PrivacyPage() {
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-12 leading-7">
+      <p className="mb-3 text-sm font-medium text-accent">Draft for review</p>
+      <h1 className="mb-2 text-3xl font-bold">Privacy Policy</h1>
+      <p className="mb-10 text-sm text-muted">Effective date: [insert date]</p>
+
+      <div className="space-y-8">
+        <section><h2 className="mb-2 text-xl font-semibold">Overview</h2><p>Badgesmith is a free README badge generator operated by Daywalker. This policy describes the information handled when you visit the site or request a badge.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">Information we handle</h2><p>Boards and editor data are stored in your browser&apos;s local storage. We do not currently require accounts, collect passwords, or maintain a server-side user profile.</p><p className="mt-3">Our hosting and delivery providers may process technical request information such as IP address, browser or device details, timestamps, requested URLs, and error information in server, CDN, and security logs. Retention and processing are subject to those providers&apos; policies and configuration.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">External data sources</h2><p>Live badges can request data from GitHub, npm, PyPI, crates.io, Codecov, and a public HTTPS JSON URL you provide. The requested URL and parameters are sent to the selected service to produce the badge. Those services may independently log requests under their own privacy policies.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">Cookies and tracking</h2><p>Badgesmith does not intentionally use advertising cookies or third-party analytics in the current version. Essential platform, CDN, or security technologies may still process requests to deliver and protect the service.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">GitHub webhooks</h2><p>If a GitHub App is configured, the service receives signed webhook payloads for cache invalidation. It uses repository identifiers from supported events and does not use webhook payloads to create user accounts.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">Your choices and contact</h2><p>You can clear locally stored boards through your browser settings. For privacy questions or requests, contact the site operator at <span className="font-mono">[privacy contact email]</span>.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">Changes</h2><p>We may update this policy as the service changes. The effective date above will be updated when a revised version is published.</p></section>
+      </div>
+    </main>
+  );
+}
