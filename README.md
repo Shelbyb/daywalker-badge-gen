@@ -24,7 +24,7 @@
 </p>
 
 > [!Note]Get Started
-> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) · <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> **Install:** [GitHub App](https://github.com/apps/badgesmith)
+> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) - <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
 
 
