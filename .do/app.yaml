@@ -45,6 +45,21 @@ services:
       - key: GITHUB_WEBHOOK_SECRET
         scope: RUN_TIME
         type: SECRET
+      - key: RESEND_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: CONTACT_FROM_EMAIL
+        scope: RUN_TIME
+        value: Badgesmith <onboarding@resend.dev>
+      - key: CONTACT_TO_EMAIL
+        scope: RUN_TIME
+        value: privacy@daywalker.dev
+      - key: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+        scope: RUN_AND_BUILD_TIME
+        value: ""
+      - key: TURNSTILE_SECRET_KEY
+        scope: RUN_TIME
+        type: SECRET
     alerts:
       - rule: CPU_UTILIZATION
         operator: GREATER_THAN
