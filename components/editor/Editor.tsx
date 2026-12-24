@@ -9,7 +9,7 @@ import { SnippetTabs } from "./SnippetTabs";
 import { StylePicker } from "./StylePicker";
 
 type Mode = "static" | "live";
-type SourceId = "github" | "npm" | "pypi" | "crates" | "codecov" | "json" | "series";
+type SourceId = "github" | "npm" | "pypi" | "crates" | "codecov" | "website" | "json" | "series";
 
 const SOURCE_HELP: Record<SourceId, { metrics: string[]; argsHint: string }> = {
   github: { metrics: ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions"], argsHint: "owner/repo (actions: owner/repo/workflow.yml)" },
@@ -17,6 +17,7 @@ const SOURCE_HELP: Record<SourceId, { metrics: string[]; argsHint: string }> = {
   pypi: { metrics: ["version", "license", "python", "downloads"], argsHint: "package" },
   crates: { metrics: ["version", "downloads", "recent", "license"], argsHint: "crate" },
   codecov: { metrics: ["coverage"], argsHint: "owner/repo" },
+  website: { metrics: ["status"], argsHint: "HTTPS website URL" },
   json: { metrics: [], argsHint: "" },
   series: { metrics: [], argsHint: "" },
 };
@@ -49,6 +50,8 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
     } else if (source === "series") {
       q.set("v", seriesText);
       p = `/s/series/${encodeURIComponent(metric.replace(/ /g, "_") || "value")}`;
+    } else if (source === "website") {
+      p = `/s/website/status/${encodeURIComponent(args)}`;
     } else {
       p = `/s/${source}/${encodeURIComponent(metric)}/${args.split("/").filter(Boolean).map(encodeURIComponent).join("/")}`;
     }
@@ -168,6 +171,7 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
                     const s = e.target.value as SourceId;
                     setSource(s);
                     setMetric(SOURCE_HELP[s].metrics[0] ?? "value");
+                    if (s === "website") setArgs("https://example.com");
                   }}
                 >
                   {(Object.keys(SOURCE_HELP) as SourceId[]).map((s) => (
@@ -193,7 +197,7 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
               {source !== "json" && source !== "series" && (
                 <div>
                   <label className={label}>{SOURCE_HELP[source].argsHint}</label>
-                  <input className={input} value={args} onChange={(e) => setArgs(e.target.value)} />
+                  <input className={input} placeholder={source === "website" ? "https://example.com" : undefined} value={args} onChange={(e) => setArgs(e.target.value)} />
                 </div>
               )}
               {source === "json" && (
