@@ -69,9 +69,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <footer className="border-t border-line py-6 text-center text-sm text-muted">
           <span>© 2026, Daywalker.dev</span>
-          {featureEnabled("privacy") && <Link href="/privacy" className="hover:text-foreground">Privacy</Link>}
-          {featureEnabled("privacy") && <span className="mx-2">·</span>}
+          {featureEnabled("privacy") && <><span className="mx-2">·</span><Link href="/privacy" className="hover:text-foreground">Privacy</Link></>}
+          {featureEnabled("privacy") && featureEnabled("legal") && <span className="mx-2">·</span>}
           {featureEnabled("legal") && <Link href="/terms" className="hover:text-foreground">Terms</Link>}
+          <span className="mx-2">·</span>
+          <a href="https://github.com/Shelbyb/daywalker-badge-gen" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcSet="https://cdn.simpleicons.org/github/white" />
+              <img src="https://cdn.simpleicons.org/github" alt="" width="14" height="14" />
+            </picture>
+            GitHub
+          </a>
         </footer>
       </body>
     </html>

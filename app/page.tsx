@@ -89,12 +89,21 @@ export default function Home() {
             Design a badge in seconds, copy the Markdown, and ship. Ten original styles, live GitHub, npm, PyPI and Codecov numbers, automatic dark mode, sparklines and animation. No signup.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
-            <Link href="/editor" className="rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">
+            <Link href="/editor" className="flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">
+              <span aria-hidden="true">🛠️</span>
               Make a badge
             </Link>
-            <Link href="/catalogue" className="rounded-lg border border-line px-5 py-2.5 hover:border-muted">
+            <Link href="/catalogue" className="flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 hover:border-muted">
+              <span aria-hidden="true">📚</span>
               Browse the catalogue
             </Link>
+            <a href="https://github.com/apps/badgesmith" className="flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 hover:border-muted" target="_blank" rel="noreferrer">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcSet="https://cdn.simpleicons.org/github/white" />
+                <img src="https://cdn.simpleicons.org/github" alt="" width="16" height="16" />
+              </picture>
+              Install the GitHub App
+            </a>
           </div>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:justify-start" aria-label="Example badges">
             {HERO_BADGES.map((src) => (

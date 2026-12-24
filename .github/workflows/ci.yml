@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write
+  security-events: write
+
+jobs:
+  verify:
+    name: Verify and analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require release label
+        if: github.event_name == 'pull_request'
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+        run: |
+          count=0
+          for label in $LABELS; do
+            case "$label" in
+              major|minor|patch) count=$((count + 1)) ;;
+            esac
+          done
+          if [ "$count" -ne 1 ]; then
+            echo "Every pull request must have exactly one of: major, minor, patch" >&2
+            exit 1
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Tests
+        run: pnpm test
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Coverage
+        run: pnpm test:coverage
+      - name: Update coverage badge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          node -e "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('coverage/coverage-summary.json','utf8')).total; const color=s.lines.pct>=95?'brightgreen':s.lines.pct>=90?'green':'red'; fs.writeFileSync('coverage-badge.json', JSON.stringify({schemaVersion:1,label:'coverage',message:s.lines.pct.toFixed(1)+'%',color}));"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add coverage-badge.json
+          git diff --cached --quiet || (git commit -m "Update coverage badge" && git push)
+      - name: Build
+        run: pnpm build
+      - name: Dependency audit
+        continue-on-error: true
+        run: pnpm audit --audit-level high
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3
+        with:
+          upload: false

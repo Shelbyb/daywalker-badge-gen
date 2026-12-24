@@ -1,13 +1,11 @@
-name: CI and security
+name: Release and deploy
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
   security-events: write
 
 concurrency:
@@ -15,50 +13,95 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pipeline:
-    name: Verify and analyze
+  release-and-deploy:
+    name: Verify, tag, release, and deploy
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      DIGITALOCEAN_APP_ID: ${{ secrets.DIGITALOCEAN_APP_ID }}
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - name: Install dependencies
+      - name: Install
         run: pnpm install --frozen-lockfile
       - name: Lint
         run: pnpm lint
-      - name: Test
+      - name: Tests
         run: pnpm test
       - name: Typecheck
         run: pnpm typecheck
       - name: Coverage
         run: pnpm test:coverage
-      - name: Update coverage badge
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          node -e "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('coverage/coverage-summary.json','utf8')).total; const color=s.lines.pct>=95?'brightgreen':s.lines.pct>=90?'green':'red'; fs.writeFileSync('coverage-badge.json', JSON.stringify({schemaVersion:1,label:'coverage',message:s.lines.pct.toFixed(1)+'%',color}));"
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add coverage-badge.json
-          git diff --cached --quiet || (git commit -m "Update coverage badge" && git push)
       - name: Build
         run: pnpm build
       - name: Dependency audit
         continue-on-error: true
         run: pnpm audit --audit-level high
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
-      - name: Analyze with CodeQL
-        uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v3
         with:
           upload: false
+      - name: Calculate version and build changelog from merged pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          tags = subprocess.run(["git", "tag", "--list", "v*", "--sort=-version:refname"], capture_output=True, text=True, check=True).stdout.splitlines()
+          previous = tags[0] if tags else ""
+          since = subprocess.run(["git", "show", "-s", "--format=%cI", previous], capture_output=True, text=True, check=True).stdout.strip() if previous else "1970-01-01T00:00:00Z"
+          raw = subprocess.run(["gh", "api", "--paginate", f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls?state=closed&base=main&sort=updated&direction=asc&per_page=100"], capture_output=True, text=True, check=True).stdout
+          merged = [p for p in json.loads(raw) if p.get("merged_at") and p["merged_at"] > since]
+          bump = {"patch": 0, "minor": 1, "major": 2}
+          level = max((bump[label["name"]] for pr in merged for label in pr.get("labels", []) if label["name"] in bump), default=0)
+          if previous:
+              major, minor, patch = map(int, previous[1:].split("."))
+          else:
+              major, minor, patch = 0, 1, 0
+          if level == 2: major, minor, patch = major + 1, 0, 0
+          elif level == 1: minor, patch = minor + 1, 0
+          else: patch += 1
+          version = f"{major}.{minor}.{patch}"
+          date = subprocess.run(["date", "-u", "+%Y-%m-%d"], capture_output=True, text=True, check=True).stdout.strip()
+          lines = [f"## v{version} - {date}", ""]
+          for pr in merged:
+              lines += [f"### #{pr['number']} {pr['title']}", "", (pr.get("body") or "").strip() or "No description provided.", ""]
+          if not merged: lines += ["No pull request descriptions were found since the previous release.", ""]
+          notes = "\n".join(lines)
+          open("release-notes.md", "w").write(notes)
+          existing = open("CHANGELOG.md").read()
+          open("CHANGELOG.md", "w").write(notes + "\n" + existing)
+          with open(os.environ["GITHUB_ENV"], "a") as env: env.write(f"VERSION={version}\n")
+          print(f"Calculated v{version} from {len(merged)} merged pull requests")
+          PY
+      - name: Create release tag and update changelog
+        run: |
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then echo "Tag v$VERSION already exists" >&2; exit 1; fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add CHANGELOG.md
+          git commit -m "Release v$VERSION"
+          git tag -a "v$VERSION" -F release-notes.md
+          git push origin main "v$VERSION"
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" --title "v$VERSION" --notes-file release-notes.md --target "v$VERSION"
+      - name: Require DigitalOcean configuration
+        run: |
+          if [ -z "$DIGITALOCEAN_ACCESS_TOKEN" ] || [ -z "$DIGITALOCEAN_APP_ID" ]; then echo "DigitalOcean secrets are not configured." >&2; exit 1; fi
+      - uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Deploy to DigitalOcean
+        run: doctl apps create-deployment "$DIGITALOCEAN_APP_ID" --wait
