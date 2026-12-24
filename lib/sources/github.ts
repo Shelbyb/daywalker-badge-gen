@@ -80,6 +80,7 @@ interface Runs {
 
 /** /s/github/actions/<owner>/<repo>[/<workflow-file.yml>] : latest run on any branch (or that workflow). */
 async function actionsStatus(base: string, workflow?: string, githubToken?: string) {
+  workflow = workflow?.replace(/\.svg$/i, "");
   if (workflow && !/^[\w.-]+\.ya?ml$/.test(workflow)) throw new SourceError("workflow must be a .yml file name");
   const url = workflow ? `${base}/actions/workflows/${workflow}/runs?per_page=1` : `${base}/actions/runs?per_page=1`;
   const run = ((await cachedApi(url, true, githubToken)) as Runs).workflow_runs[0];

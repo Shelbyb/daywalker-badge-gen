@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
+  schedule:
+    - cron: "0 */3 * * *"
 
 permissions:
   actions: read
@@ -49,6 +51,9 @@ jobs:
         run: pnpm test:coverage
       - name: Build
         run: pnpm build
+      - name: Health smoke test
+        if: github.event_name == 'schedule'
+        run: curl --fail --silent --show-error --retry 3 --retry-delay 5 https://badge.daywalker.dev/api/health
       - name: Dependency audit
         continue-on-error: true
         run: pnpm audit --audit-level high
