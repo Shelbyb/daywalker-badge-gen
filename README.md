@@ -67,6 +67,10 @@ Styles: `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `m
 - Animations are CSS, so `prefers-reduced-motion` is respected.
 - There is no user account system: boards are stored in the browser's local storage, and the site has no server-side personal data or private user workspace to protect with login. A register/login flow would add credential, session, password-reset, and account-recovery attack surface without providing value for the current feature set. Add authentication only when introducing server-persisted boards, private badges, or user-specific integrations.
 
+## License
+
+Badgesmith source code is available under the [MIT License](LICENSE). Third-party software and icon assets remain subject to their own licenses; see [NOTICE.md](NOTICE.md). In particular, verify Font Awesome Free or Pro licensing for the assets included by each deployment.
+
 ## CDN and caching
 
 DigitalOcean App Platform serves the app through Cloudflare, so badges are cached at the edge.
