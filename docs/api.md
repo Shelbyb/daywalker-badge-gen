@@ -10,6 +10,18 @@
 
 Live responses are cacheable SVGs with ETags. Upstream failures may return a stale value when one is available.
 
+### Website status
+
+`GET /s/website/status/<url>.svg`
+
+Example:
+
+```md
+![website status](https://badge.daywalker.dev/s/website/status/https%3A%2F%2Fbadge.daywalker.dev.svg)
+```
+
+The website provider performs a safe HTTPS `HEAD` check with redirects disabled and a five-second timeout. It returns `up` for a 2xx or 3xx response and `down` for an HTTP error or connection failure.
+
 ## Health
 
 `GET /api/health` returns the service health response. `GET /healthz` is the minimal liveness probe.

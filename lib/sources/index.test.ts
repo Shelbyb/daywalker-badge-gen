@@ -5,7 +5,7 @@ describe("source registry", () => {
   it("registers every public provider", () => {
     expect(Object.keys(SOURCES)).toEqual(expect.arrayContaining([
       "github", "npm", "pypi", "crates", "codecov", "docker", "vscode", "firefox", "rubygems", "nuget",
-      "scorecard", "osv", "deps", "gitlab", "maven", "packagist", "terraform", "openvsx", "homebrew", "conda", "sponsors", "checkly", "betterstack", "uptimerobot", "pingdom", "sonarqube", "semgrep", "snyk", "opencollective", "patreon", "jetbrains",
+      "scorecard", "osv", "deps", "gitlab", "maven", "packagist", "terraform", "openvsx", "homebrew", "conda", "sponsors", "website", "checkly", "betterstack", "uptimerobot", "pingdom", "sonarqube", "semgrep", "snyk", "opencollective", "patreon", "jetbrains",
     ]));
   });
 

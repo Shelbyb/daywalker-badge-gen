@@ -468,6 +468,7 @@ Badgesmith currently supports these services and ecosystems. Optional integratio
 |---|---|---|
 | 🛡️ OSV.dev | 🤖 UptimeRobot | 📈 Pingdom |
 | ⚡ Better Stack | 🤝 Open Collective | ❤️ Patreon |
+| 🌐 Website status | — | — |
 | 🧾 Public JSON endpoints | 📈 Custom series | 📤 Push-your-own metrics |
 
 ## 📄 License and third-party notices
