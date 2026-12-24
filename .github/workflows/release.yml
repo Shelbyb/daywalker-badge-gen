@@ -124,7 +124,7 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$VERSION" --title "v$VERSION" --notes-file release-notes.md --target "v$VERSION"
+        run: gh release create "v$VERSION" --title "v$VERSION" --notes-file release-notes.md
       - name: Require DigitalOcean configuration
         run: |
           if [ -z "$DIGITALOCEAN_ACCESS_TOKEN" ] || [ -z "$DIGITALOCEAN_APP_ID" ]; then echo "DigitalOcean secrets are not configured." >&2; exit 1; fi
