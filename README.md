@@ -1,91 +1,337 @@
-# Badgesmith
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Shelbyb/daywalker-service-auth/main/public/brand/logo-512.png" alt="Daywalker" width="160">
 
-Design and serve your own README badges. Ten styles, live data, themes, sparklines and animation, all rendered by this app as plain SVG.
+  # Badgesmith
 
-Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS v4 and TypeScript.
+  **Beautiful, live README badges as plain SVG.**
 
-## Run it
+  Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
-```bash
-pnpm install
-pnpm dev        # http://localhost:3000
-pnpm build && pnpm start
-```
+  [![CI](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+  [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+  [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
 
-Optional env vars: `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, and `GITHUB_APP_PRIVATE_KEY` for GitHub App access to private repositories; `GITHUB_TOKEN` remains a local fallback. `NEXT_PUBLIC_SITE_URL` controls sitemap and metadata URLs.
+  <p>
+  <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main"><img src="https://www.deploytodo.com/do-btn-blue.svg" alt="Deploy to DigitalOcean" height="36"></a>
+  <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
+</p>
+</div>
 
-### Private GitHub repositories
+## 🧭 Contents
 
-Create a GitHub App with read-only repository metadata and Actions permissions, install it only on the repositories you want to expose, and configure its App ID, installation ID, and private key as server-only environment variables. The existing live URLs work unchanged:
+- [What you can build](#what-you-can-build)
+- [Use the hosted service](#use-the-hosted-service)
+- [Badge URL reference](#badge-url-reference)
+- [GitHub App integration](#github-app-integration)
+- [One-click deployment](#one-click-deployment)
+- [Run locally](#run-locally)
+- [Self-host with Docker](#self-host-with-docker)
+- [Configuration](#configuration)
+- [Security and operations](#security-and-operations)
+- [Architecture](#architecture)
+- [Contributing](#contributing)
+- [License and third-party notices](#license-and-third-party-notices)
+
+## ✨ What you can build
+
+Badgesmith supports static and live SVG badges with ten styles, themes, icons, sparklines, animation, and threshold-based colors.
 
 ```md
-![build](https://badge.daywalker.dev/s/github/actions/acme/private-repo.svg)
+![coverage](https://badge.daywalker.dev/s/codecov/coverage/acme/widget.svg)
+![build](https://badge.daywalker.dev/s/github/actions/acme/widget.svg)
+![version](https://badge.daywalker.dev/s/npm/version/react.svg?style=pill)
 ```
 
-The app token is minted server-side, cached for less than an hour, and is never included in badge URLs or SVG output. Badges themselves are still public to anyone who can request the URL; use a private badge host or an authenticated/signed endpoint if the metric must also be private.
+Available live sources:
 
-## Badge URLs
+| Source | Examples |
+|---|---|
+| GitHub | stars, forks, issues, license, language, last commit, release, Actions |
+| npm | version, downloads, license, types |
+| PyPI | version, license, Python requirement, downloads |
+| crates.io | version, downloads, recent downloads, license |
+| Codecov | coverage |
+| Public JSON | any public HTTPS JSON URL plus a JSON path |
+| Series | custom numeric sparkline data |
 
-Static: `/b/<style>/<label>/<value>[/<value>…].svg`
+### 🎨 Badge gallery
+
+Here are ten copy-ready examples using different sources, styles, and options:
+
+| Preview | Markdown |
+|---|---|
+| ![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f) | `![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f)` |
+| ![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient) | `![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient)` |
+| ![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus) | `![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus)` |
+| ![downloads](https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon) | `![downloads](https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon)` |
+| ![PyPI](https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline) | `![PyPI](https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline)` |
+| ![crate](https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro) | `![crate](https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro)` |
+| ![coverage](https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill) | `![coverage](https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill)` |
+| ![release](https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal) | `![release](https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal)` |
+| ![trend](https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green) | `![trend](https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green)` |
+| ![icon](https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal) | `![icon](https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal)` |
+
+## 🚀 Use the hosted service
+
+Open the [Badgesmith editor](https://badge.daywalker.dev/editor) to design a badge and copy Markdown, HTML, URL, or React output. The [catalogue](https://badge.daywalker.dev/catalogue) contains ready-made examples and [/icons](https://badge.daywalker.dev/icons) lets you browse available icons.
+
+The hosted service is free to use and requires no account. Boards are saved only in your browser's local storage.
+
+## 🔗 Badge URL reference
+
+### 🧱 Static badges
+
+```text
+/b/<style>/<label>/<value>[/<value>…].svg
+```
+
+Example:
+
+```md
+![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f&i=github,)
+```
+
+### 📡 Live badges
+
+```text
+/s/<source>/<metric>/<arguments…>?style=pill
+```
+
+Examples:
+
+```md
+![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg)
+![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus)
+![release](https://badge.daywalker.dev/s/github/release/acme/widget.svg)
+![json](https://badge.daywalker.dev/s/json/version?url=https%3A%2F%2Fexample.com%2Fdata.json%26path%3D%24.version)
+```
+
+Supported styles are `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `minimal`, `ribbon`, and `terminal`.
 
 | Query | Meaning |
 |---|---|
-| `c` | colours per segment, comma separated hex or names (`,2ea44f` colours only the second) |
-| `i` | icon slug per segment ([simple-icons](https://simpleicons.org)), e.g. `github,` |
-| `s` | sparkline numbers on the last segment, e.g. `2,4,3,6` |
-| `t` | `light`, `dark` or `auto` (default) |
-| `a` | `pulse`, `shimmer` or `blink` |
-| `lc` | label colour (same as the first value of `c`) |
-| `ic` | icon colour, applied to every icon |
-| `ts`, `tc` | colour by value: thresholds `50,80` and one more colour than thresholds `red,orange,green` |
+| `c` | Comma-separated segment colors, for example `,2ea44f` |
+| `i` | Icon slug per segment, for example `github,` |
+| `s` | Numeric sparkline values, for example `2,4,3,6` |
+| `t` | `light`, `dark`, or `auto` |
+| `a` | `pulse`, `shimmer`, or `blink` |
+| `lc` / `ic` | Label color / icon color |
+| `ts` / `tc` | Numeric thresholds and colors |
 
-Text: `_` is a space, `__` is a literal underscore.
+Use `_` for spaces and `__` for a literal underscore.
 
-Live: `/s/<source>/<metric>/<args…>?style=pill`
+## 🔐 GitHub App integration
 
-- `/s/github/stars|forks|issues|license|language|last-commit|release/<owner>/<repo>`
-- `/s/github/actions/<owner>/<repo>[/<workflow.yml>]` latest workflow run status
-- `/s/pypi/version|license|python|downloads/<package>`
-- `/s/crates/version|downloads|recent|license/<crate>`
-- `/s/codecov/coverage/<owner>/<repo>` (built-in red to green coverage scale)
-- `/s/npm/version|downloads|license|types/<package>`
-- `/s/json/<label>?url=<https url>&path=$.a.b`
-- `/s/series/<label>?v=1,4,2,6`
+> **Private repositories work with the hosted Badgesmith service. You do not need to self-host.** Install the official [Badgesmith GitHub App](https://github.com/apps/badgesmith), select the repositories it may access, and start using private-repository badges. No credentials need to be copied into your repository.
 
-Styles: `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `minimal`, `ribbon`, `terminal`.
+There are two supported deployment paths:
 
-## Layout
+| Path | Private repositories | Which GitHub App? | When to choose it |
+|---|---|---|---|
+| **Hosted Badgesmith** | ✅ Yes | Install the official [Badgesmith App](https://github.com/apps/badgesmith) | The recommended, simplest option |
+| **Self-hosted Badgesmith** | ✅ Yes | Create and operate your own GitHub App | You need your own hostname, independent credentials, private networking, custom retention, or full operational control |
 
-- `lib/render`: pure SVG renderer. One file per style in `styles/`, shared layout in `kit.ts`.
-- `lib/sources`: live data sources behind one `Source` interface (`'use cache'` for upstream calls).
-- `lib/recipe.ts`: URL to spec codec. `lib/snippets.ts`: Markdown/HTML/URL/React output.
-- `app/b`, `app/s`: SVG route handlers. `app/editor`, `app/catalogue`, `app/boards`: UI.
+For public repositories, no GitHub App credentials are needed on either path.
 
-## Notes
+### Hosted Badgesmith: install and use
 
-- All user text is XML-escaped; colours are validated; `/s/json` only fetches public HTTPS URLs, rejects private DNS results, and does not follow redirects. Keep the edge rate limits and WAF rules in [docs/edge-security.md](docs/edge-security.md) enabled because badge URLs are intentionally public.
-- Animations are CSS, so `prefers-reduced-motion` is respected.
-- There is no user account system: boards are stored in the browser's local storage, and the site has no server-side personal data or private user workspace to protect with login. A register/login flow would add credential, session, password-reset, and account-recovery attack surface without providing value for the current feature set. Add authentication only when introducing server-persisted boards, private badges, or user-specific integrations.
+> **Recommended for most users.** The hosted site and official GitHub App work together; installing the App is all that is required for private repository badges.
 
-## CDN and caching
+1. Open the [Badgesmith App page](https://github.com/apps/badgesmith) and click **Install**.
+2. Choose **Only select repositories** unless the App genuinely needs broader access.
+3. Add the badge URL to your README or workflow output:
 
-DigitalOcean App Platform serves the app through Cloudflare, so badges are cached at the edge.
+   ```md
+   ![private build](https://badge.daywalker.dev/s/github/actions/acme/private-repo.svg)
+   ```
 
-Configure Cloudflare rate limits and managed WAF rules as documented in [docs/edge-security.md](docs/edge-security.md). App Platform's `.do/app.yaml` does not support these edge rules directly.
+> **What the App enables:** private repository metadata and GitHub Actions status badges. It does not create a Badgesmith account, perform OAuth login, or expose your GitHub token.
 
-- `/b/*` (static badges): `max-age` 1 day, `s-maxage` 7 days, stale-while-revalidate and stale-if-error.
-- `/s/*` (live data): `max-age` 5 min, `s-maxage` 1 hour.
-- Every response has an `ETag`, and `If-None-Match` returns `304`, so README proxies such as GitHub's camo revalidate cheaply.
-- Verify with `curl -sI https://badge.daywalker.dev/b/pill/a/b.svg` and look for `cf-cache-status: HIT`.
+Configure these server-only variables:
 
-See `ROADMAP.md` for planned reliability and feature work.
+```env
+GITHUB_APP_ID=123456
+GITHUB_APP_INSTALLATION_ID=12345678
+GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\\n..."
+GITHUB_WEBHOOK_SECRET=use-a-random-secret
+```
 
-## Icons
+The app token is minted server-side and never appears in badge URLs or SVG output.
 
-`i=<slug>` takes a Font Awesome icon: the full `fa-<family>-<name>` form (`fa-solid-rocket`, `fa-duotone-house`, `fa-sharp-light-bolt`, `fa-brands-github`), `fa-<name>`, or just the name (`rocket`, `github`), which picks the first family that has it (solid, then brands, regular, light, thin, duotone). Older [simple-icons](https://simpleicons.org) slugs still work as a fallback, so existing badge URLs keep rendering. Pick one visually with **Browse** in the editor or on `/icons`.
+### Self-hosted App: setup checklist
 
-Font Awesome glyphs are packed at build time by `scripts/fa-pack.mjs` into `fa-data/` (gitignored). The packer uses Pro when it can and Free otherwise.
+> **Optional advanced path.** Self-hosting is not required for private repositories. Choose it only when you need your own hostname, independent GitHub App credentials, private networking, custom retention, or full operational control.
 
-- **Local:** `FA_SRC=/path/to/node_modules/@fortawesome/fontawesome-pro pnpm fa:pack`
-- **Deploy:** `FONTAWESOME_NPM_AUTH_TOKEN` is declared in `.do/app.yaml` as an encrypted **build time** secret; set its value in App Platform (never in git). A missing or rejected token falls back to Free, so the build never fails.
-- Pro assets stay out of git. Keep the repository private and check Font Awesome's license terms for hosted use.
+1. Create a GitHub App from [GitHub Developer Settings](https://github.com/settings/apps/new).
+2. Set the **Homepage URL** to your Badgesmith origin.
+3. Grant read-only repository metadata and Actions permissions needed by the sources you plan to use.
+4. Generate a private key and install the App on selected repositories.
+5. Set the App ID, installation ID, and private key as server-only deployment secrets.
+6. Optionally configure the webhook below for faster cache invalidation.
+
+### Optional webhook: faster refreshes
+
+Set the App's webhook URL to:
+
+```text
+https://your-badgesmith.example/api/github/webhook
+```
+
+Subscribe to `push`, `release`, and `workflow_run` events. The webhook secret must match `GITHUB_WEBHOOK_SECRET`; unsigned requests are rejected.
+
+The webhook is optional. Without it, cached live values refresh on their normal schedule. With it, Badgesmith invalidates the relevant GitHub cache when those events occur.
+
+### GitHub Actions workflow example
+
+Once the App is installed, any workflow can publish its status through the badge URL—no workflow secret or custom action is required:
+
+```yaml
+name: README badge example
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+```
+
+Then reference the latest run in your README:
+
+```md
+![build](https://your-badgesmith.example/s/github/actions/acme/private-repo.svg)
+```
+
+Badgesmith does not use GitHub OAuth login, so no user-facing OAuth **Authorization callback URL** or redirect URI is required. If you add an OAuth-based feature to your own fork later, configure that callback separately and never reuse the webhook URL as an OAuth redirect URI.
+
+## ☁️ One-click deployment
+
+Choose the platform that best matches how you want to operate Badgesmith:
+
+<p>
+  <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main"><img src="https://www.deploytodo.com/do-btn-blue.svg" alt="Deploy to DigitalOcean" height="36"></a>
+  <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
+</p>
+
+| Platform | Best for | Included configuration |
+|---|---|---|
+| [DigitalOcean](https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main) | The closest match to the hosted deployment | `.do/deploy.template.yaml`, Docker, health checks |
+| [Fly.io](https://fly.io/docs/getting-started/launch/) | Docker-native deployments with regional placement | `fly.toml`, port 8080, HTTPS, health checks |
+| [Render](https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen) | Simple managed Docker hosting | `render.yaml`, health checks, manual auto-deploy approval |
+| [Vercel](https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen) | Native Next.js hosting and previews | Next.js auto-detection and server functions |
+
+### 🪰 Fly.io
+
+Fly.io does not provide the same repository-button flow as the other platforms. Install `flyctl`, clone the repository, review the generated app name and region, then deploy:
+
+```bash
+fly launch --no-deploy
+fly secrets set NEXT_PUBLIC_SITE_URL=https://your-app.fly.dev FEATURES=legal,privacy,contact
+fly deploy
+```
+
+The included [`fly.toml`](fly.toml) keeps one machine warm for predictable badge latency and uses `/healthz` for health checks. Change `app = "badgesmith-change-me"` before deploying.
+
+### ✅ After deployment
+
+Every platform still requires you to configure your own domain, environment values, and any GitHub App secrets. Put the app behind the platform's TLS and request controls, configure edge rate limits for public badge routes, and verify `/healthz` before sharing badge URLs.
+
+
+## 💻 Run locally
+
+Requirements: Node.js 22 or newer and pnpm 11.
+
+```bash
+git clone https://github.com/Shelbyb/daywalker-badge-gen.git
+cd daywalker-badge-gen
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+Open `http://localhost:3000`. Useful commands:
+
+```bash
+pnpm lint
+pnpm test
+pnpm typecheck
+pnpm build && pnpm start
+```
+
+Font Awesome is optional. Without a Font Awesome package, Simple Icons still work. To pack a local Font Awesome installation:
+
+```bash
+FA_SRC=/path/to/@fortawesome/fontawesome-free pnpm fa:pack
+```
+
+## 🐳 Self-host with Docker
+
+```bash
+docker build -t badgesmith .
+docker run --rm -p 8080:8080 \
+  -e NEXT_PUBLIC_SITE_URL=https://badges.example.com \
+  -e GITHUB_APP_ID=... \
+  -e GITHUB_APP_INSTALLATION_ID=... \
+  -e GITHUB_APP_PRIVATE_KEY="..." \
+  badgesmith
+```
+
+The image runs as a non-root user and listens on port `8080`. Put it behind a reverse proxy or CDN that provides TLS, request filtering, rate limiting, and logs.
+
+
+## ⚙️ Configuration
+
+| Variable | Required | Purpose |
+|---|---:|---|
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL, sitemap, and metadata |
+| `GITHUB_APP_ID` | Optional | GitHub App ID for private repository data |
+| `GITHUB_APP_INSTALLATION_ID` | Optional | GitHub installation ID |
+| `GITHUB_APP_PRIVATE_KEY` | Optional | GitHub App private key; server-only |
+| `GITHUB_WEBHOOK_SECRET` | Optional | HMAC secret for cache invalidation webhooks |
+| `GITHUB_TOKEN` | Optional | Local fallback for GitHub API access |
+
+## 🛡️ Security and operations
+
+- User text is XML-escaped before SVG rendering.
+- Public JSON fetching requires HTTPS, rejects private DNS results, blocks redirects, and caps response size.
+- Webhooks require HMAC SHA-256 signatures and have a 256 KB body limit.
+- The contact form uses Turnstile, server-side validation, a honeypot, and request limits.
+- Live badge requests have bounded last-known-good fallback for temporary upstream outages; stale values end in `*`.
+- Add edge rate limits for `/api/contact`, `/s/*`, `/api/icons`, and `/api/github/webhook`.
+- Keep GitHub, Resend, Turnstile, and Font Awesome secrets outside source control.
+- See [SECURITY.md](SECURITY.md), [docs/edge-security.md](docs/edge-security.md), and [NOTICE.md](NOTICE.md).
+
+## 🧩 Architecture
+
+- `app/b` — deterministic SVG badge route handlers
+- `app/s` — live source badge route handlers
+- `app/api` — icons, contact, and GitHub webhook APIs
+- `lib/render` — pure SVG renderer and visual styles
+- `lib/sources` — upstream source adapters and SSRF-safe HTTP helpers
+- `lib/recipe.ts` — URL-to-badge specification codec
+- `components/editor` — browser editor and badge preview UI
+- `Dockerfile` — standalone production image
+
+Badges are generated as SVG at request time and cached using HTTP cache headers, Next.js cache components, and ETags. No image storage or database is required.
+
+## 🤝 Contributing
+
+```bash
+pnpm install
+pnpm lint
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+Please open an issue before large changes. Security issues should follow [SECURITY.md](SECURITY.md) rather than being posted publicly.
+
+## 📄 License and third-party notices
+
+Badgesmith source code is available under the [MIT License](LICENSE). Third-party software and icon assets remain subject to their own licenses; see [NOTICE.md](NOTICE.md). Font Awesome Free and Pro have separate license terms, and brand names and logos belong to their respective owners.

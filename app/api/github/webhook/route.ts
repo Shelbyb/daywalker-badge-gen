@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
+import { logEvent } from "@/lib/observability";
 
 function validSignature(body: string, signature: string | null, secret: string): boolean {
   if (!signature?.startsWith("sha256=")) return false;
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
       return new Response("Invalid JSON", { status: 400 });
     }
     const repo = payload.repository?.full_name?.toLowerCase();
-    if (repo && /^[\w.-]+\/[\w.-]+$/.test(repo)) revalidateTag(`github:${repo}`, "max");
+    if (repo && /^[\w.-]+\/[\w.-]+$/.test(repo)) { revalidateTag(`github:${repo}`, "max"); logEvent("github.webhook.revalidated", { event, repo }); }
   }
   return Response.json({ ok: true });
 }
