@@ -9,6 +9,7 @@
 
   [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
   [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Shelbyb/daywalker-badge-gen/main/coverage-badge.json)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+
   [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
   [![Next.js](https://badge.daywalker.dev/b/pill/Next.js/16.svg?c=,000000&i=,nextdotjs)](https://nextjs.org/)
   [![React](https://badge.daywalker.dev/b/pill/React/19.svg?c=,61dafb&i=,react)](https://react.dev/)
@@ -75,6 +76,10 @@ Here are some examples using different sources, styles, and options:
 | <img src="https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal" alt="release" height="32"> | `![release][release]` |
 | <img src="https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green" alt="trend" height="32"> | `![trend][trend]` |
 | <img src="https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal" alt="icon" height="32"> | `![icon][icon]` |
+| <img src="https://badge.daywalker.dev/b/glossy/coverage/98.4%25.svg?c=,2ea44f&i=,shieldcheck" alt="coverage" height="32"> | `![quality][quality]` |
+| <img src="https://badge.daywalker.dev/b/neon/api/healthy.svg?c=,00d4ff&i=,activity" alt="api" height="32"> | `![api][api]` |
+| <img src="https://badge.daywalker.dev/b/gradient/downloads/12.8k.svg?c=,7c3aed&i=,download" alt="downloads" height="32"> | `![downloads-total][downloads-total]` |
+| <img src="https://badge.daywalker.dev/b/retro/license/MIT.svg?c=,f59f00&i=,opensourceinitiative" alt="license" height="32"> | `![license][license]` |
 
 [build]: https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f
 [stars]: https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient
@@ -86,6 +91,10 @@ Here are some examples using different sources, styles, and options:
 [release]: https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal
 [trend]: https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green
 [icon]: https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal
+[quality]: https://badge.daywalker.dev/b/glossy/coverage/98.4%25.svg?c=,2ea44f&i=,shieldcheck
+[api]: https://badge.daywalker.dev/b/neon/api/healthy.svg?c=,00d4ff&i=,activity
+[downloads-total]: https://badge.daywalker.dev/b/gradient/downloads/12.8k.svg?c=,7c3aed&i=,download
+[license]: https://badge.daywalker.dev/b/retro/license/MIT.svg?c=,f59f00&i=,opensourceinitiative
 
 ## 🚀 Use the hosted service
 
