@@ -36,6 +36,14 @@ export async function authenticatedApiPost(url: string, body: unknown, token: st
   return readJson(res);
 }
 
+export async function authenticatedApiGet(url: string, token: string, accept = "application/json"): Promise<unknown> {
+  const target = new URL(url);
+  if (target.protocol !== "https:" || target.username || target.password) throw new SourceError("upstream url not allowed");
+  const res = await fetch(target, { redirect: "error", headers: { Accept: accept, Authorization: `Bearer ${token}`, "User-Agent": "badgesmith" }, signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new SourceError(`upstream ${res.status}`);
+  return readJson(res);
+}
+
 /** Cached GET of a trusted JSON API (GitHub, npm). Revalidates hourly. */
 export async function cachedApi(url: string, github = false, githubToken?: string): Promise<unknown> {
   "use cache";
