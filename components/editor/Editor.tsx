@@ -3,23 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { LIMITS, optionsQuery, specToPath } from "@/lib/recipe";
 import { ANIMATIONS, THEMES, type BadgeSpec, type Segment } from "@/lib/render/types";
+import { PROVIDERS, PROVIDER_MAP, type ProviderDefinition } from "@/lib/provider-catalogue";
 import { IconPicker } from "./IconPicker";
 import { SaveToBoard } from "./SaveToBoard";
 import { SnippetTabs } from "./SnippetTabs";
 import { StylePicker } from "./StylePicker";
 
 type Mode = "static" | "live";
-type SourceId = "github" | "npm" | "pypi" | "crates" | "codecov" | "json" | "series";
-
-const SOURCE_HELP: Record<SourceId, { metrics: string[]; argsHint: string }> = {
-  github: { metrics: ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions"], argsHint: "owner/repo (actions: owner/repo/workflow.yml)" },
-  npm: { metrics: ["version", "downloads", "license", "types"], argsHint: "package or @scope/package" },
-  pypi: { metrics: ["version", "license", "python", "downloads"], argsHint: "package" },
-  crates: { metrics: ["version", "downloads", "recent", "license"], argsHint: "crate" },
-  codecov: { metrics: ["coverage"], argsHint: "owner/repo" },
-  json: { metrics: [], argsHint: "" },
-  series: { metrics: [], argsHint: "" },
-};
+type SourceId = keyof typeof PROVIDER_MAP | "json" | "series";
+const SOURCE_HELP: Record<string, ProviderDefinition> = { ...PROVIDER_MAP, json: { id: "json", label: "Public JSON", metrics: [], argsLabel: "", placeholder: "", category: "custom" }, series: { id: "series", label: "Custom series", metrics: [], argsLabel: "", placeholder: "", category: "custom" } };
+const SOURCE_IDS = [...PROVIDERS.map((provider) => provider.id), "json", "series"] as SourceId[];
 
 const input = "w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm outline-none focus:border-accent";
 const label = "mb-1 block text-xs font-medium text-muted";
@@ -49,6 +42,8 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
     } else if (source === "series") {
       q.set("v", seriesText);
       p = `/s/series/${encodeURIComponent(metric.replace(/ /g, "_") || "value")}`;
+    } else if (source === "website") {
+      p = `/s/website/status/${encodeURIComponent(args)}`;
     } else {
       p = `/s/${source}/${encodeURIComponent(metric)}/${args.split("/").filter(Boolean).map(encodeURIComponent).join("/")}`;
     }
@@ -168,10 +163,12 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
                     const s = e.target.value as SourceId;
                     setSource(s);
                     setMetric(SOURCE_HELP[s].metrics[0] ?? "value");
+                    if (s === "website") setArgs("https://example.com");
+                    else if (s === "json" || s === "series") setArgs("");
                   }}
                 >
-                  {(Object.keys(SOURCE_HELP) as SourceId[]).map((s) => (
-                    <option key={s}>{s}</option>
+                  {SOURCE_IDS.map((s) => (
+                    <option key={s} value={s}>{SOURCE_HELP[s].label}</option>
                   ))}
                 </select>
               </div>
@@ -192,10 +189,11 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
               )}
               {source !== "json" && source !== "series" && (
                 <div>
-                  <label className={label}>{SOURCE_HELP[source].argsHint}</label>
-                  <input className={input} value={args} onChange={(e) => setArgs(e.target.value)} />
+                  <label className={label}>{SOURCE_HELP[source].argsLabel}</label>
+                  <input className={input} placeholder={SOURCE_HELP[source].placeholder} value={args} onChange={(e) => setArgs(e.target.value)} />
                 </div>
               )}
+              {SOURCE_HELP[source].credentials && <p className="text-xs text-muted">{SOURCE_HELP[source].credentials}</p>}
               {source === "json" && (
                 <>
                   <div>
