@@ -12,6 +12,7 @@ Create separate rules so normal README image traffic is not treated like expensi
 | `/api/icons*` | 120 requests | 1 minute per IP | Managed Challenge |
 | `/s/*` | 120 requests | 1 minute per IP | Managed Challenge |
 | `/b/*` | 600 requests | 1 minute per IP | Managed Challenge |
+| `/api/contact` | 5 requests | 10 minutes per IP | Managed Challenge or block |
 
 Use the GitHub webhook provider/IP allowlist as an exception for `/api/github/webhook` when the provider's documented ranges are available. Do not bypass signature verification in the application.
 
