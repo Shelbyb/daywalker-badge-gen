@@ -336,6 +336,26 @@ Embed the public read-only badge URL with `https://badges.example.com/m/acme/bui
 
 ## 🧩 Architecture
 
+### Optional provider credentials
+
+These integrations are disabled unless their server-only credentials are configured. Never put provider tokens in badge URLs, browser code, or client-side environment variables.
+
+| Provider | Variable | Example route |
+|---|---|---|
+| GitHub Sponsors | Existing GitHub App or `GITHUB_TOKEN` | `/s/sponsors/sponsors/<github-user>` |
+| UptimeRobot | `UPTIMEROBOT_API_KEY` | `/s/uptimerobot/status/<monitor-id>` |
+| Better Stack | `BETTERSTACK_API_TOKEN` | `/s/betterstack/status/<monitor-id>` |
+| Checkly | `CHECKLY_API_KEY` | `/s/checkly/status/<check-id>` |
+| Pingdom | `PINGDOM_API_TOKEN` | `/s/pingdom/status/<check-id>` |
+| SonarQube/SonarCloud | `SONAR_TOKEN`, optional `SONAR_URL` | `/s/sonarqube/quality/<project-key>` |
+| Semgrep | `SEMGREP_API_TOKEN` | `/s/semgrep/status/<deployment>` |
+| Snyk | `SNYK_API_TOKEN` | `/s/snyk/issues/<org-id>` |
+| Open Collective | optional `OPENCOLLECTIVE_API_KEY` | `/s/opencollective/backers/<slug>` |
+| Patreon | `PATREON_API_TOKEN` | `/s/patreon/patrons/<campaign-id>` |
+| JetBrains Marketplace | optional `JETBRAINS_API_TOKEN` | `/s/jetbrains/downloads/<plugin-id>` |
+
+Provider API limits and response fields can change independently of Badgesmith. Keep these adapters behind your own rate limits and verify them against the provider account used by your deployment.
+
 - `app/b` — deterministic SVG badge route handlers
 - `app/s` — live source badge route handlers
 - `app/api` — icons, contact, and GitHub webhook APIs
