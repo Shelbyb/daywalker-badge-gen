@@ -1,5 +1,12 @@
 # Contributing
 
+## Contributors
+
+- The only human contributor to this repository is Shelby Brayton.
+- No AI tool, agent or assistant may be listed as a contributor or author. That includes Claude, Junie, Cursor, Gemini, Copilot, ChatGPT, Codex, Aider and similar tools.
+- Commits must not contain `Co-authored-by:` trailers or "Generated with" lines naming an AI tool. The repository ruleset rejects pushes that do.
+- Dependabot (`dependabot[bot]`) is the only bot allowed as a contributor.
+
 ## Branches and merges
 
 - `main` is protected. Nobody commits or pushes directly to it, including the owner.
@@ -16,7 +23,3 @@
 - `pnpm build`
 
 See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
-
-## Releases
-
-Merging a pull request into `main` runs the full validation workflow, including the 80% minimum coverage gate. A maintainer must manually run **Prod deploy**, enter the release version, and approve the generated changelog before the workflow creates the tag, GitHub Release, and DigitalOcean deployment.

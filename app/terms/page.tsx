@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { featureEnabled } from "@/lib/features";
 
-export const metadata: Metadata = { title: "Terms and Conditions" };
+export const metadata: Metadata = { title: "Terms of Service" };
 
 export default function TermsPage() {
+  if (!featureEnabled("legal")) notFound();
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 leading-7">
       <p className="mb-3 text-sm font-medium text-accent">Draft for review</p>
-      <h1 className="mb-2 text-3xl font-bold">Terms and Conditions</h1>
+      <h1 className="mb-2 text-3xl font-bold">Terms of Service</h1>
       <p className="mb-10 text-sm text-muted">Effective date: December 24, 2026</p>
 
       <div className="space-y-8">

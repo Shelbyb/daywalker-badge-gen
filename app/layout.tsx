@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { DESCRIPTION, KEYWORDS, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import { featureEnabled } from "@/lib/features";
 import "./globals.css";
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -69,11 +68,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <div className="flex-1">{children}</div>
         <footer className="border-t border-line py-6 text-center text-sm text-muted">
-          Copyright © {CURRENT_YEAR} Daywalker.dev
-          <span className="mx-2">|</span>
-          <Link href="/privacy" className="hover:text-foreground">Privacy Policy</Link>
-          <span className="mx-2">|</span>
-          <Link href="/terms" className="hover:text-foreground">Terms and Conditions</Link>
+          {featureEnabled("privacy") && <Link href="/privacy" className="hover:text-foreground">Privacy</Link>}
+          {featureEnabled("privacy") && featureEnabled("legal") && <span className="mx-2">·</span>}
+          {featureEnabled("legal") && <Link href="/terms" className="hover:text-foreground">Terms</Link>}
         </footer>
       </body>
     </html>

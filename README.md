@@ -7,8 +7,8 @@
 
   Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
-  [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen/ci.yml.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
-  [![Coverage](https://badge.daywalker.dev/s/json/coverage?url=https%3A%2F%2Fraw.githubusercontent.com%2FShelbyb%2Fdaywalker-badge-gen%2Fmain%2Fcoverage-badge.json&path=%24.message)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/coverage.yml)
+  [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![Coverage](https://badge.daywalker.dev/b/pill/coverage/100%25.svg?c=,2ea44f&i=,shieldcheck)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
   [![status: stable](https://badge.daywalker.dev/s/json/Status?c=%2Ca056d2&ic=ff0000&style=terminal&url=https%3A%2F%2Fbadge.daywalker.dev%2Fapi%2Fhealth&path=%24.status)](https://badge.daywalker.dev/)
 
   [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
@@ -22,11 +22,11 @@
   <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
 </p>
-
-> [!Note]Get Started
-> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) - <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
 
+> [!Note] 
+> <div align="center"> 🔗 **Try it:** <a href="https://badge.daywalker.dev" target="_blank">Badgesmith<a/> - <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> 
+> **Install:** <a href="https://github.com/apps/badgesmith" target="_blank">GitHub App</a></div>
 
 ## 🧭 Contents
 
@@ -267,7 +267,7 @@ Choose the platform that best matches how you want to operate Badgesmith:
 
 | Platform | Best for | Included configuration |
 |---|---|---|
-| [DigitalOcean](https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main) | Tag-triggered deployments through the release workflow | `.do/deploy.template.yaml`, Docker, health checks |
+| [DigitalOcean](https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main) | The closest match to the hosted deployment | `.do/deploy.template.yaml`, Docker, health checks |
 | [Fly.io](https://fly.io/docs/getting-started/launch/) | Docker-native deployments with regional placement | `fly.toml`, port 8080, HTTPS, health checks |
 | [Render](https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen) | Simple managed Docker hosting | `render.yaml`, health checks, manual auto-deploy approval |
 | [Vercel](https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen) | Native Next.js hosting and previews | Next.js auto-detection and server functions |

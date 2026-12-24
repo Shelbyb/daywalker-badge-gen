@@ -45,7 +45,6 @@ next-env.d.ts
 # local notes and tooling
 UNSUPPORTED.local.md
 *.local.md
-.do/app.yaml
 .claude/
 .idea/
 .vscode/

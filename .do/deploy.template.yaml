@@ -2,10 +2,9 @@ spec:
   name: badgesmith
   services:
     - name: web
-      github:
-        repo: Shelbyb/daywalker-badge-gen
+      git:
         branch: main
-        deploy_on_push: false
+        repo_clone_url: https://github.com/Shelbyb/daywalker-badge-gen.git
       dockerfile_path: Dockerfile
       http_port: 8080
       instance_count: 1
