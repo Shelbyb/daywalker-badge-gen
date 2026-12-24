@@ -8,4 +8,5 @@ All notable changes are documented here. Each pull request should add a concise 
 
 - Added the encrypted persistence foundation and GitHub OAuth connect/callback flow for multi-user accounts.
 - Added database-backed OAuth state and sessions with secure, HTTP-only cookies.
+- Added a `code coverage` test command with a 90% overall threshold and an 80% minimum branch threshold, enforced in CI.
 
