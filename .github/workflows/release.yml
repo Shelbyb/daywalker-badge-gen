@@ -1,8 +1,7 @@
 name: Release and deploy
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   actions: read
@@ -94,7 +93,7 @@ jobs:
           if git rev-parse "v$VERSION" >/dev/null 2>&1; then echo "Tag v$VERSION already exists" >&2; exit 1; fi
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git tag -a "v$VERSION" -F release-notes.md "$GITHUB_SHA"
+          git tag -a "v$VERSION" -F release-notes.md "$(git rev-parse HEAD)"
           git push origin "v$VERSION"
       - name: Preserve release changelog
         uses: actions/upload-artifact@v4
