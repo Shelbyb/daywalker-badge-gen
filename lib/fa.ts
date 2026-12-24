@@ -65,10 +65,27 @@ export function parseFaSlug(slug: string): { style: string; name: string } | nul
   return null;
 }
 
+/** Style order tried for shorthand names such as `rocket` or `fa-rocket` (brands last-but-one so `github` finds the brand glyph). */
+const SHORTHAND_STYLES = ["solid", "brands", "regular", "light", "thin", "duotone", "sharp-solid"];
+
+/**
+ * Resolves a Font Awesome icon: the full `fa-<style>-<name>` form, or a shorthand (`fa-rocket`, `rocket`)
+ * that picks the first style containing that name.
+ */
 export function getFaIcon(slug: string): IconData | undefined {
-  const p = parseFaSlug(slug);
+  const s = slug.trim().toLowerCase();
+  const p = parseFaSlug(s);
   const raw = p && pack(p.style)[p.name];
-  return raw ? toIcon(raw) : undefined;
+  if (raw) return toIcon(raw);
+  const m = faMeta();
+  if (!m) return undefined;
+  const name = s.startsWith("fa-") ? s.slice(3) : s;
+  for (const style of SHORTHAND_STYLES) {
+    if (!m.styles.includes(style)) continue;
+    const hit = pack(style)[name];
+    if (hit) return toIcon(hit);
+  }
+  return undefined;
 }
 
 function loadIndex() {

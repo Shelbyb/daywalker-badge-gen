@@ -3,13 +3,13 @@
 import { useRef, useState } from "react";
 import { IconBrowser } from "./IconBrowser";
 
-/** Icon slug input with a "Browse" button that opens the icon browser in a modal dialog. */
+/** Font Awesome icon slug input (`fa-solid-rocket`, `fa-brands-github` or just `rocket`) with a "Browse" button that opens the icon browser. */
 export function IconPicker({ value, onChange, className }: { value: string; onChange: (slug: string | undefined) => void; className: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   return (
     <div className="flex gap-2">
-      <input className={className} placeholder="icon: github, fa-solid-rocket…" value={value} onChange={(e) => onChange(e.target.value.trim().toLowerCase() || undefined)} />
+      <input className={className} aria-label="Font Awesome icon slug" placeholder="Font Awesome icon: rocket, fa-brands-github…" value={value} onChange={(e) => onChange(e.target.value.trim().toLowerCase() || undefined)} />
       <button type="button" className="shrink-0 rounded-lg border border-line px-3 text-sm hover:border-muted" onClick={() => {
           setOpen(true);
           ref.current?.showModal();
