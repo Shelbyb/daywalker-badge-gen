@@ -1,38 +1,64 @@
-name: Release tag
+name: CI and security
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Version without the v prefix, for example 0.2.0
-        required: true
-        type: string
+  pull_request:
+  push:
+    branches: [main]
 
 permissions:
-  contents: write
+  actions: read
+  contents: read
+  security-events: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
 
 jobs:
-  test-and-tag:
+  pipeline:
+    name: Verify and analyze
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm build
-      - name: Create release tag
-        env:
-          VERSION: ${{ inputs.version }}
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Coverage
+        run: pnpm test:coverage
+      - name: Update coverage badge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          case "$VERSION" in
-            ''|*[!0-9.]*|.*|*.) echo "Invalid version: $VERSION"; exit 1 ;;
-          esac
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "v$VERSION" -m "Release v$VERSION"
-          git push origin "v$VERSION"
+          node -e "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('coverage/coverage-summary.json','utf8')).total; const color=s.lines.pct>=95?'brightgreen':s.lines.pct>=90?'green':'red'; fs.writeFileSync('coverage-badge.json', JSON.stringify({schemaVersion:1,label:'coverage',message:s.lines.pct.toFixed(1)+'%',color}));"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add coverage-badge.json
+          git diff --cached --quiet || (git commit -m "Update coverage badge" && git push)
+      - name: Build
+        run: pnpm build
+      - name: Dependency audit
+        continue-on-error: true
+        run: pnpm audit --audit-level high
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - name: Analyze with CodeQL
+        uses: github/codeql-action/analyze@v3
+        with:
+          upload: false
