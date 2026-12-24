@@ -14,6 +14,8 @@ pnpm build && pnpm start
 
 Optional env vars: `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, and `GITHUB_APP_PRIVATE_KEY` for GitHub App access to private repositories; `GITHUB_TOKEN` remains a local fallback. `NEXT_PUBLIC_SITE_URL` controls sitemap and metadata URLs.
 
+The privacy and legal pages link to `/contact`. Configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and `TURNSTILE_SECRET_KEY` to enable it. Only the Turnstile site key is public; keep the Resend API key and Turnstile secret server-side. The form validates submissions with Turnstile and sends mail through Resend.
+
 ### Private GitHub repositories
 
 Create a GitHub App with read-only repository metadata and Actions permissions, install it only on the repositories you want to expose, and configure its App ID, installation ID, and private key as server-only environment variables. The existing live URLs work unchanged:
