@@ -24,7 +24,7 @@
 </p>
 
 > [!TIP]
-> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) · 🐙 **Install:** [GitHub App](https://github.com/apps/badgesmith)
+> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) · <img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"> **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
 
 
