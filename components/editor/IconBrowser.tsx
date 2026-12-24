@@ -17,7 +17,7 @@ interface Resp {
   items: Item[];
 }
 
-const FAMILY_LABEL: Record<string, string> = { simple: "Brands & tools (simple-icons)" };
+const FAMILY_LABEL: Record<string, string> = { simple: "Legacy brands (simple-icons)" };
 const family = (f: string) => FAMILY_LABEL[f] ?? f.replace(/-/g, " ");
 
 /** Searchable icon grid. Calls `onPick` with the slug to use in `i=`. */

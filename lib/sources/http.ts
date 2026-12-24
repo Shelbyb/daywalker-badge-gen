@@ -17,7 +17,7 @@ async function readJson(res: Response): Promise<unknown> {
 }
 
 /** Cached GET of a trusted JSON API (GitHub, npm). Revalidates hourly. */
-export async function cachedApi(url: string, github = false): Promise<unknown> {
+export async function cachedApi(url: string, github = false, githubToken?: string): Promise<unknown> {
   "use cache";
   cacheLife("hours");
   if (github) {
@@ -26,7 +26,7 @@ export async function cachedApi(url: string, github = false): Promise<unknown> {
   }
   const headers: Record<string, string> = { Accept: "application/json", "User-Agent": "badgesmith" };
   if (github) {
-    const auth = await githubAuthHeader();
+    const auth = githubToken ? `Bearer ${githubToken}` : await githubAuthHeader();
     if (auth) headers.Authorization = auth;
   }
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(5000) });

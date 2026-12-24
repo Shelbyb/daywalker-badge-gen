@@ -22,7 +22,7 @@ export interface Segment {
   text: string;
   /** Validated CSS hex colour, e.g. "#2ea44f". */
   color?: string;
-  /** simple-icons slug, e.g. "github". */
+  /** Font Awesome slug, e.g. "fa-solid-rocket" (or "rocket"); legacy simple-icons slugs like "github" still work. */
   icon?: string;
   /** Overrides the icon colour (defaults to the text colour). */
   iconColor?: string;

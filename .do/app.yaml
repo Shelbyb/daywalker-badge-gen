@@ -1,6 +1,13 @@
 # DigitalOcean App Platform spec. Apply with: doctl apps create --spec .do/app.yaml
 name: badgesmith
 region: nyc
+databases:
+  - name: badgesmith-db
+    engine: PG
+    cluster_name: daywalker-prod-db-cluster
+    db_name: badgesmith
+    db_user: badgesmith_app
+    production: true
 alerts:
   - rule: DEPLOYMENT_FAILED
   - rule: DOMAIN_FAILED
@@ -45,6 +52,10 @@ services:
       - key: GITHUB_WEBHOOK_SECRET
         scope: RUN_TIME
         type: SECRET
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        type: GENERAL
+        value: ${badgesmith-db.DATABASE_URL}
       - key: RESEND_API_KEY
         scope: RUN_TIME
         type: SECRET
