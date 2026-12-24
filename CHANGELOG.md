@@ -4,5 +4,8 @@ All notable changes are documented here. Each pull request should add a concise 
 
 ## Unreleased
 
-<!-- Add entries here in PRs. Use Added, Changed, Fixed, or Security sections as needed. -->
+### Added
+
+- Added the encrypted persistence foundation and GitHub OAuth connect/callback flow for multi-user accounts.
+- Added database-backed OAuth state and sessions with secure, HTTP-only cookies.
 
