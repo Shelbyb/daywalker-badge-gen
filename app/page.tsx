@@ -100,7 +100,6 @@ export default function Home() {
             <a href="https://github.com/apps/badgesmith" className="flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 hover:border-muted" target="_blank" rel="noreferrer">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcSet="https://cdn.simpleicons.org/github/white" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://cdn.simpleicons.org/github" alt="" width="16" height="16" />
               </picture>
               Install the GitHub App
