@@ -63,13 +63,15 @@ Styles: `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `m
 
 ## Notes
 
-- All user text is XML-escaped; colours are validated; `/s/json` only fetches public https URLs (no IPs, localhost, redirects). DNS rebinding is not mitigated, so run it behind a platform with egress controls if you expose it widely.
+- All user text is XML-escaped; colours are validated; `/s/json` only fetches public HTTPS URLs, rejects private DNS results, and does not follow redirects. Keep the edge rate limits and WAF rules in [docs/edge-security.md](docs/edge-security.md) enabled because badge URLs are intentionally public.
 - Animations are CSS, so `prefers-reduced-motion` is respected.
-- No tests yet.
+- There is no user account system: boards are stored in the browser's local storage, and the site has no server-side personal data or private user workspace to protect with login. A register/login flow would add credential, session, password-reset, and account-recovery attack surface without providing value for the current feature set. Add authentication only when introducing server-persisted boards, private badges, or user-specific integrations.
 
 ## CDN and caching
 
 DigitalOcean App Platform serves the app through Cloudflare, so badges are cached at the edge.
+
+Configure Cloudflare rate limits and managed WAF rules as documented in [docs/edge-security.md](docs/edge-security.md). App Platform's `.do/app.yaml` does not support these edge rules directly.
 
 - `/b/*` (static badges): `max-age` 1 day, `s-maxage` 7 days, stale-while-revalidate and stale-if-error.
 - `/s/*` (live data): `max-age` 5 min, `s-maxage` 1 hour.
