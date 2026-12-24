@@ -7,6 +7,7 @@ export interface SourceResult {
   icon?: string;
   /** Raw number behind `value`, used for colour scales (?ts=…&tc=…). */
   numeric?: number;
+  stale?: boolean;
 }
 
 export interface SourceContext {

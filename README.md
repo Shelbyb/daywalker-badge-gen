@@ -68,6 +68,7 @@ Styles: `flatplus`, `gradient`, `outline`, `pill`, `glossy`, `neon`, `retro`, `m
 - All user text is XML-escaped; colours are validated; `/s/json` only fetches public HTTPS URLs, rejects private DNS results, and does not follow redirects. Keep the edge rate limits and WAF rules in [docs/edge-security.md](docs/edge-security.md) enabled because badge URLs are intentionally public.
 - Animations are CSS, so `prefers-reduced-motion` is respected.
 - There is no user account system: boards are stored in the browser's local storage, and the site has no server-side personal data or private user workspace to protect with login. A register/login flow would add credential, session, password-reset, and account-recovery attack surface without providing value for the current feature set. Add authentication only when introducing server-persisted boards, private badges, or user-specific integrations.
+- Live badges retain the last successful value for up to 24 hours when an upstream service temporarily fails; a trailing `*` indicates a stale value.
 
 ## License
 
