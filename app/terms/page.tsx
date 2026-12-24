@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { featureEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Terms of Service" };
-export const dynamic = "force-dynamic";
+export const instant = false;
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  await connection();
   if (!featureEnabled("legal")) notFound();
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 leading-7">

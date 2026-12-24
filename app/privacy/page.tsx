@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { featureEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
-export const dynamic = "force-dynamic";
+export const instant = false;
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  await connection();
   if (!featureEnabled("privacy")) notFound();
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 leading-7">
