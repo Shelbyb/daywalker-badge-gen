@@ -1,38 +1,116 @@
-name: Release tag
+name: Release and deploy
 
 on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
   workflow_dispatch:
     inputs:
       version:
-        description: Version without the v prefix, for example 0.2.0
-        required: true
+        description: Semantic version without the v prefix. Leave blank to skip release/deploy.
+        required: false
         type: string
 
 permissions:
+  actions: read
   contents: write
+  security-events: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
 
 jobs:
-  test-and-tag:
+  pipeline:
+    name: Verify, analyze, release, and deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      DIGITALOCEAN_APP_ID: ${{ secrets.DIGITALOCEAN_APP_ID }}
+      VERSION: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm build
-      - name: Create release tag
-        env:
-          VERSION: ${{ inputs.version }}
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Coverage
+        run: pnpm test:coverage
+      - name: Update coverage badge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          case "$VERSION" in
-            ''|*[!0-9.]*|.*|*.) echo "Invalid version: $VERSION"; exit 1 ;;
-          esac
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "v$VERSION" -m "Release v$VERSION"
+          node -e "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('coverage/coverage-summary.json','utf8')).total; const color=s.lines.pct>=95?'brightgreen':s.lines.pct>=90?'green':'red'; fs.writeFileSync('coverage-badge.json', JSON.stringify({schemaVersion:1,label:'coverage',message:s.lines.pct.toFixed(1)+'%',color}));"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add coverage-badge.json
+          git diff --cached --quiet || (git commit -m "Update coverage badge" && git push)
+      - name: Build
+        run: pnpm build
+      - name: Dependency audit
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: pnpm audit --audit-level high
+      - name: Initialize CodeQL
+        if: github.event_name != 'schedule'
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - name: Analyze with CodeQL
+        if: github.event_name != 'schedule'
+        uses: github/codeql-action/analyze@v3
+        with:
+          upload: false
+      - name: Validate release version
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        shell: bash
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "Invalid version: $VERSION" >&2; exit 1; fi
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then echo "Tag v$VERSION already exists" >&2; exit 1; fi
+      - name: Generate release notes
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(git tag --list 'v*' --sort=-version:refname | head -n1)
+          args=(--method POST "repos/${GITHUB_REPOSITORY}/releases/generate-notes" -f "tag_name=v$VERSION" -f target_commitish=main)
+          if [ -n "$previous" ]; then args+=(-f "previous_tag_name=$previous"); fi
+          gh api "${args[@]}" --jq .body > release-notes.md
+          test -s release-notes.md
+      - name: Create release tag and GitHub release
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git tag -a "v$VERSION" -F release-notes.md
           git push origin "v$VERSION"
+          gh release create "v$VERSION" --title "v$VERSION" --notes-file release-notes.md --target "$GITHUB_SHA"
+      - name: Require DigitalOcean configuration
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        run: |
+          if [ -z "$DIGITALOCEAN_ACCESS_TOKEN" ] || [ -z "$DIGITALOCEAN_APP_ID" ]; then echo "DigitalOcean secrets are not configured." >&2; exit 1; fi
+      - name: Set up doctl
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Deploy tagged release to DigitalOcean
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        run: doctl apps create-deployment "$DIGITALOCEAN_APP_ID" --wait
