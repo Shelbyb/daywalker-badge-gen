@@ -38,9 +38,13 @@ export function listIcons(): SimpleIcon[] {
   return [...index().values()];
 }
 
-/** Resolves an icon slug: `fa-<style>-<name>` for Font Awesome, otherwise a simple-icons slug. */
+/**
+ * Resolves an icon slug. Font Awesome comes first: `fa-<style>-<name>`, `fa-<name>` or a bare name.
+ * Legacy simple-icons slugs (existing badge URLs) are the fallback.
+ */
 export function resolveIcon(slug: string): IconData | undefined {
-  if (slug.startsWith("fa-")) return getFaIcon(slug);
+  const fa = getFaIcon(slug);
+  if (fa || slug.startsWith("fa-")) return fa;
   const i = getIcon(slug);
   return i ? { w: 24, h: 24, paths: [{ d: i.path }] } : undefined;
 }
