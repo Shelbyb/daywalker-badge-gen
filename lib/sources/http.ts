@@ -1,5 +1,6 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { SourceError } from "./types";
+import { githubAuthHeader } from "../github-app";
 
 const MAX_BYTES = 1_000_000;
 
@@ -17,8 +18,15 @@ async function readJson(res: Response): Promise<unknown> {
 export async function cachedApi(url: string, github = false): Promise<unknown> {
   "use cache";
   cacheLife("hours");
+  if (github) {
+    const repo = url.match(/^https:\/\/api\.github\.com\/repos\/([^/]+\/[^/?]+)/)?.[1];
+    if (repo) cacheTag(`github:${repo.toLowerCase()}`);
+  }
   const headers: Record<string, string> = { Accept: "application/json", "User-Agent": "badgesmith" };
-  if (github && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  if (github) {
+    const auth = await githubAuthHeader();
+    if (auth) headers.Authorization = auth;
+  }
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(5000) });
   if (res.status === 404) throw new SourceError("not found");
   if (!res.ok) throw new SourceError(`upstream ${res.status}`);

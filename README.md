@@ -12,7 +12,17 @@ pnpm dev        # http://localhost:3000
 pnpm build && pnpm start
 ```
 
-Optional env vars: `GITHUB_TOKEN` (higher GitHub API rate limit), `NEXT_PUBLIC_SITE_URL` (sitemap and metadata base).
+Optional env vars: `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, and `GITHUB_APP_PRIVATE_KEY` for GitHub App access to private repositories; `GITHUB_TOKEN` remains a local fallback. `NEXT_PUBLIC_SITE_URL` controls sitemap and metadata URLs.
+
+### Private GitHub repositories
+
+Create a GitHub App with read-only repository metadata and Actions permissions, install it only on the repositories you want to expose, and configure its App ID, installation ID, and private key as server-only environment variables. The existing live URLs work unchanged:
+
+```md
+![build](https://badge.daywalker.dev/s/github/actions/acme/private-repo.svg)
+```
+
+The app token is minted server-side, cached for less than an hour, and is never included in badge URLs or SVG output. Badges themselves are still public to anyone who can request the URL; use a private badge host or an authenticated/signed endpoint if the metric must also be private.
 
 ## Badge URLs
 
@@ -70,10 +80,10 @@ See `ROADMAP.md` for planned reliability and feature work.
 
 ## Icons
 
-`i=<slug>` takes a [simple-icons](https://simpleicons.org) brand slug (`github`) or a Font Awesome icon as `fa-<family>-<name>` (`fa-solid-rocket`, `fa-duotone-house`, `fa-sharp-light-bolt`, `fa-brands-github`). Pick one visually with **Browse** in the editor or on `/icons`.
+`i=<slug>` takes a Font Awesome icon: the full `fa-<family>-<name>` form (`fa-solid-rocket`, `fa-duotone-house`, `fa-sharp-light-bolt`, `fa-brands-github`), `fa-<name>`, or just the name (`rocket`, `github`), which picks the first family that has it (solid, then brands, regular, light, thin, duotone). Older [simple-icons](https://simpleicons.org) slugs still work as a fallback, so existing badge URLs keep rendering. Pick one visually with **Browse** in the editor or on `/icons`.
 
 Font Awesome glyphs are packed at build time by `scripts/fa-pack.mjs` into `fa-data/` (gitignored). The packer uses Pro when it can and Free otherwise.
 
 - **Local:** `FA_SRC=/path/to/node_modules/@fortawesome/fontawesome-pro pnpm fa:pack`
-- **Deploy:** add `FONTAWESOME_NPM_AUTH_TOKEN` as an encrypted **build time** variable in App Platform. A missing or rejected token falls back to Free, so the build never fails.
+- **Deploy:** `FONTAWESOME_NPM_AUTH_TOKEN` is declared in `.do/app.yaml` as an encrypted **build time** secret; set its value in App Platform (never in git). A missing or rejected token falls back to Free, so the build never fails.
 - Pro assets stay out of git. Keep the repository private and check Font Awesome's license terms for hosted use.
