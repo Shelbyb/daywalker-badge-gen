@@ -32,6 +32,7 @@
 - [Security and operations](#security-and-operations)
 - [Architecture](#architecture)
 - [Contributing](#contributing)
+- [🧰 Supported services](#-supported-services)
 - [License and third-party notices](#license-and-third-party-notices)
 
 ## ✨ What you can build
