@@ -61,18 +61,29 @@ Available live sources:
 
 Here are ten copy-ready examples using different sources, styles, and options:
 
-| Preview | Markdown |
+| Preview | Copy this |
 |---|---|
-| ![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f) | `![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f)` |
-| ![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient) | `![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient)` |
-| ![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus) | `![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus)` |
-| ![downloads](https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon) | `![downloads](https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon)` |
-| ![PyPI](https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline) | `![PyPI](https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline)` |
-| ![crate](https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro) | `![crate](https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro)` |
-| ![coverage](https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill) | `![coverage](https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill)` |
-| ![release](https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal) | `![release](https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal)` |
-| ![trend](https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green) | `![trend](https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green)` |
-| ![icon](https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal) | `![icon](https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal)` |
+| <img src="https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f" alt="build" height="32"> | `![build][build]` |
+| <img src="https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient" alt="stars" height="32"> | `![stars][stars]` |
+| <img src="https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus" alt="npm" height="32"> | `![npm][npm]` |
+| <img src="https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon" alt="downloads" height="32"> | `![downloads][downloads]` |
+| <img src="https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline" alt="PyPI" height="32"> | `![PyPI][pypi]` |
+| <img src="https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro" alt="crate" height="32"> | `![crate][crate]` |
+| <img src="https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill" alt="coverage" height="32"> | `![coverage][coverage]` |
+| <img src="https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal" alt="release" height="32"> | `![release][release]` |
+| <img src="https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green" alt="trend" height="32"> | `![trend][trend]` |
+| <img src="https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal" alt="icon" height="32"> | `![icon][icon]` |
+
+[build]: https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f
+[stars]: https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient
+[npm]: https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus
+[downloads]: https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon
+[pypi]: https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline
+[crate]: https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro
+[coverage]: https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill
+[release]: https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal
+[trend]: https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green
+[icon]: https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal
 
 ## 🚀 Use the hosted service
 
@@ -380,7 +391,7 @@ pnpm build
 
 Please open an issue before large changes. Security issues should follow [SECURITY.md](SECURITY.md) rather than being posted publicly.
 
-### 🧰 Supported services
+## 🧰 Supported services
 
 Badgesmith currently supports these services and ecosystems. Optional integrations only activate when their required server-side credentials are configured.
 
