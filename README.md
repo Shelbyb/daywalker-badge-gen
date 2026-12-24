@@ -9,6 +9,7 @@
 
   [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
   [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Shelbyb/daywalker-badge-gen/main/coverage-badge.json)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![Status](https://badge.daywalker.dev/s/json/status?url=https%3A%2F%2Fbadge.daywalker.dev%2Fapi%2Fhealth&path=%24.status&style=pill)](https://badge.daywalker.dev/api/health)
 
   [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
   [![Next.js](https://badge.daywalker.dev/b/pill/Next.js/16.svg?c=,000000&i=,nextdotjs)](https://nextjs.org/)
