@@ -19,4 +19,4 @@ See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ## Releases
 
-Merging a pull request into `main` runs the release workflow. It creates the next patch-style semantic version tag and a GitHub Release whose notes are generated from the pull requests and commits since the previous tag. DigitalOcean deployments are triggered only from those release tags.
+Merging a pull request into `main` runs the full validation workflow, including the 80% minimum coverage gate. A maintainer must manually run **Prod deploy**, enter the release version, and approve the generated changelog before the workflow creates the tag, GitHub Release, and DigitalOcean deployment.

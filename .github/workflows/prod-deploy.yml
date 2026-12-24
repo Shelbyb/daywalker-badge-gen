@@ -1,0 +1,83 @@
+name: Prod deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Semantic version without the v prefix, for example 1.2.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prod-deploy
+  cancel-in-progress: false
+
+jobs:
+  release-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      DIGITALOCEAN_APP_ID: ${{ secrets.DIGITALOCEAN_APP_ID }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Validate version
+        shell: bash
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version must be semantic and omit the v prefix: $VERSION" >&2
+            exit 1
+          fi
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then
+            echo "Tag v$VERSION already exists" >&2
+            exit 1
+          fi
+      - name: Generate release changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          previous=$(git tag --list 'v*' --sort=-version:refname | head -n1)
+          args=(--method POST "repos/${GITHUB_REPOSITORY}/releases/generate-notes" -f "tag_name=v$VERSION" -f target_commitish=main)
+          if [ -n "$previous" ]; then args+=(-f "previous_tag_name=$previous"); fi
+          gh api "${args[@]}" --jq .body > release-notes.md
+          test -s release-notes.md
+      - name: Update changelog and create tag
+        shell: bash
+        run: |
+          notes=$(mktemp)
+          {
+            echo "## v$VERSION - $(date -u +%Y-%m-%d)"
+            echo
+            cat release-notes.md
+            echo
+          } > "$notes"
+          awk -v file="$notes" 'NR == 5 { while ((getline line < file) > 0) print line; print "" } { print }' CHANGELOG.md > CHANGELOG.md.tmp
+          mv CHANGELOG.md.tmp CHANGELOG.md
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add CHANGELOG.md
+          git commit -m "Release v$VERSION"
+          git tag -a "v$VERSION" -F release-notes.md
+          git push origin main "v$VERSION"
+      - name: Create GitHub release from changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" --title "v$VERSION" --notes-file release-notes.md
+      - name: Check DigitalOcean configuration
+        run: |
+          if [ -z "$DIGITALOCEAN_ACCESS_TOKEN" ] || [ -z "$DIGITALOCEAN_APP_ID" ]; then
+            echo "DigitalOcean deployment is not configured. Set DIGITALOCEAN_ACCESS_TOKEN and DIGITALOCEAN_APP_ID."
+            exit 1
+          fi
+      - uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Deploy tagged release
+        run: doctl apps create-deployment "$DIGITALOCEAN_APP_ID" --wait

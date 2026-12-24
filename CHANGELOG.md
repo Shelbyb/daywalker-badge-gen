@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes are documented here. Each pull request should add a concise entry under `Unreleased`.
+Release workflows generate each release section from the pull requests and commits since the previous tag.
 
 ## Unreleased
 
