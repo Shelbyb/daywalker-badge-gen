@@ -15,6 +15,7 @@ export interface SourceContext {
   /** Remaining path segments, e.g. ["vercel", "next.js"]. */
   args: string[];
   query: URLSearchParams;
+  githubToken?: string;
 }
 
 export interface Source {
