@@ -12,4 +12,5 @@ All notable changes are documented here. Each pull request should add a concise 
 - Added server-side session lookup and logout with hashed session tokens.
 - Added the schema and token primitives for revocable private badge URLs.
 - Added an authenticated private-badge creation endpoint that returns a revocable opaque URL.
+- Synced GitHub App installations during OAuth callback so users can create badges for installations they can access.
 
