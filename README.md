@@ -22,6 +22,7 @@
 - [Run locally](#run-locally)
 - [Self-host with Docker](#self-host-with-docker)
 - [Deploy to DigitalOcean](#deploy-to-digitalocean)
+- [One-click deployment](#one-click-deployment)
 - [Configuration](#configuration)
 - [Security and operations](#security-and-operations)
 - [Architecture](#architecture)
@@ -248,6 +249,39 @@ doctl apps create --spec .do/app.yaml
 Set secret values in App Platform rather than committing them. App Platform provides managed TLS and a built-in CDN. For custom WAF, bot filtering, or rate limits, place an external CDN in front of the app; see [docs/edge-security.md](docs/edge-security.md).
 
 Other deployment targets work too: any Docker host, Kubernetes deployment, or managed container platform that can expose port `8080` and provide the environment variables below.
+
+## One-click deployment
+
+Choose the platform that best matches how you want to operate Badgesmith:
+
+<p>
+  <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main"><img src="https://www.deploytodo.com/do-btn-blue.svg" alt="Deploy to DigitalOcean" height="36"></a>
+  <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
+</p>
+
+| Platform | Best for | Included configuration |
+|---|---|---|
+| [DigitalOcean](https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main) | The closest match to the hosted deployment | `.do/deploy.template.yaml`, Docker, health checks |
+| [Fly.io](https://fly.io/docs/getting-started/launch/) | Docker-native deployments with regional placement | `fly.toml`, port 8080, HTTPS, health checks |
+| [Render](https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen) | Simple managed Docker hosting | `render.yaml`, health checks, manual auto-deploy approval |
+| [Vercel](https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen) | Native Next.js hosting and previews | Next.js auto-detection and server functions |
+
+### Fly.io
+
+Fly.io does not provide the same repository-button flow as the other platforms. Install `flyctl`, clone the repository, review the generated app name and region, then deploy:
+
+```bash
+fly launch --no-deploy
+fly secrets set NEXT_PUBLIC_SITE_URL=https://your-app.fly.dev FEATURES=legal,privacy,contact
+fly deploy
+```
+
+The included [`fly.toml`](fly.toml) keeps one machine warm for predictable badge latency and uses `/healthz` for health checks. Change `app = "badgesmith-change-me"` before deploying.
+
+### After deployment
+
+Every platform still requires you to configure your own domain, environment values, and any GitHub App secrets. Put the app behind the platform's TLS and request controls, configure edge rate limits for public badge routes, and verify `/healthz` before sharing badge URLs.
 
 ## Configuration
 
