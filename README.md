@@ -307,6 +307,33 @@ The image runs as a non-root user and listens on port `8080`. Put it behind a re
 - Keep GitHub, Resend, Turnstile, and Font Awesome secrets outside source control.
 - See [SECURITY.md](SECURITY.md), [docs/edge-security.md](docs/edge-security.md), and [NOTICE.md](NOTICE.md).
 
+## 📤 Push your own metric
+
+Self-hosters can publish CI or application metrics through the Redis/Valkey-backed write API:
+
+```bash
+curl --fail-with-body -X POST \
+  -H "Authorization: Bearer $METRICS_PUSH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"label":"build","value":"passing","color":"#2ea44f","ttl":86400}' \
+  https://badges.example.com/api/metrics/acme/build
+```
+
+Embed the public read-only badge URL with `https://badges.example.com/m/acme/build.svg`. Configure `REDIS_URL` and `METRICS_PUSH_TOKEN` as server-only secrets. Writes are authenticated, rate-limited, validated, and expire automatically.
+
+```yaml
+- name: Publish build metric
+  if: always()
+  env:
+    BADGESMITH_PUSH_TOKEN: ${{ secrets.BADGESMITH_PUSH_TOKEN }}
+  run: |
+    curl --fail-with-body -X POST \
+      -H "Authorization: Bearer $BADGESMITH_PUSH_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"label":"build","value":"passing","color":"#2ea44f"}' \
+      https://badges.example.com/api/metrics/${{ github.repository_owner }}/build
+```
+
 ## 🧩 Architecture
 
 - `app/b` — deterministic SVG badge route handlers
