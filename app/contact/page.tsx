@@ -4,6 +4,7 @@ import { ContactForm } from "./ContactForm";
 import { featureEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Contact" };
+export const dynamic = "force-dynamic";
 
 export default function ContactPage() {
   if (!featureEnabled("contact")) notFound();
