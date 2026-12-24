@@ -21,3 +21,9 @@ You can expect an acknowledgement within 7 days. Confirmed issues are fixed on `
 - Dependabot alerts and automated security updates are enabled.
 - Secret scanning and push protection are enabled where the plan allows.
 - `main` requires a pull request, and force pushes and deletions are blocked.
+
+## Edge protections
+
+The production hostname is fronted by Cloudflare. Rate limits and managed WAF rules for the public badge routes and webhook are deployment requirements; see [docs/edge-security.md](docs/edge-security.md). The DigitalOcean App Platform spec cannot provision these rules.
+
+The site currently does not require registration or login. User boards remain in browser local storage and no account data is stored server-side. Authentication should be introduced together with a server-side feature that needs access control, not merely as a security decoration.
