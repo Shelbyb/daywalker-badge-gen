@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Editor } from "@/components/editor/Editor";
 import { parseRecipe } from "@/lib/recipe";
@@ -33,8 +34,7 @@ async function EditorFromUrl({ searchParams }: { searchParams: PageProps<"/edito
 export default function EditorPage(props: PageProps<"/editor">) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-2xl font-bold">Editor</h1>
-      <p className="mb-6 mt-1 text-sm text-muted">Design a badge, then copy it. The page URL always reflects your badge, so you can share it.</p>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-semibold text-accent">Badge workspace</p><h1 className="text-3xl font-bold tracking-tight">Design a badge that belongs to you.</h1><p className="mt-1 text-sm text-muted">Tune the preview, choose a source, and copy production-ready code.</p></div><Link href="/boards" className="rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium hover:border-accent">Open section builder →</Link></div>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl border border-line bg-surface" />}>
         <EditorFromUrl searchParams={props.searchParams} />
       </Suspense>
