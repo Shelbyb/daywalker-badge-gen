@@ -1,4 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
 import { SourceError } from "./types";
 import { githubAuthHeader } from "../github-app";
 
@@ -60,11 +62,26 @@ export function assertPublicUrl(raw: string): URL {
   return u;
 }
 
+function isPrivateAddress(address: string): boolean {
+  if (isIP(address) === 4) {
+    const [a, b] = address.split(".").map(Number);
+    return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+  }
+  const normalized = address.toLowerCase();
+  return normalized === "::1" || normalized === "::" || normalized.startsWith("fc") || normalized.startsWith("fd") || normalized.startsWith("fe8") || normalized.startsWith("fe9") || normalized.startsWith("fea") || normalized.startsWith("feb");
+}
+
 /** Cached fetch of a user-supplied public JSON URL. No redirects, 1 MB cap, 5 s timeout. */
 export async function cachedPublicJson(raw: string): Promise<unknown> {
   "use cache";
   cacheLife("minutes");
   const u = assertPublicUrl(raw);
+  try {
+    const addresses = await lookup(u.hostname, { all: true, verbatim: true });
+    if (!addresses.length || addresses.some(({ address }) => isPrivateAddress(address))) throw new Error("private address");
+  } catch {
+    throw new SourceError("url not allowed");
+  }
   const res = await fetch(u, { redirect: "error", headers: { Accept: "application/json", "User-Agent": "badgesmith" }, signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new SourceError(`upstream ${res.status}`);
   return readJson(res);
