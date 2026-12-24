@@ -16,6 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Require release label
+        if: github.event_name == 'pull_request'
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+        run: |
+          count=0
+          for label in $LABELS; do
+            case "$label" in
+              major|minor|patch) count=$((count + 1)) ;;
+            esac
+          done
+          if [ "$count" -ne 1 ]; then
+            echo "Every pull request must have exactly one of: major, minor, patch" >&2
+            exit 1
+          fi
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
