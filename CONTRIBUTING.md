@@ -16,3 +16,7 @@
 - `pnpm build`
 
 See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## Releases
+
+Merging a pull request into `main` runs the release workflow. It creates the next patch-style semantic version tag and a GitHub Release whose notes are generated from the pull requests and commits since the previous tag. DigitalOcean deployments are triggered only from those release tags.

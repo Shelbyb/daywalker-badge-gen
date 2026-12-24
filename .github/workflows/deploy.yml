@@ -1,0 +1,35 @@
+name: Deploy release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to deploy
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      DIGITALOCEAN_APP_ID: ${{ secrets.DIGITALOCEAN_APP_ID }}
+    steps:
+      - name: Check deployment configuration
+        run: |
+          if [ -z "$DIGITALOCEAN_ACCESS_TOKEN" ] || [ -z "$DIGITALOCEAN_APP_ID" ]; then
+            echo "DigitalOcean deployment skipped: configure DIGITALOCEAN_ACCESS_TOKEN and DIGITALOCEAN_APP_ID."
+            exit 0
+          fi
+      - uses: digitalocean/action-doctl@v2
+        if: env.DIGITALOCEAN_ACCESS_TOKEN != '' && env.DIGITALOCEAN_APP_ID != ''
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Deploy the tagged release
+        if: env.DIGITALOCEAN_ACCESS_TOKEN != '' && env.DIGITALOCEAN_APP_ID != ''
+        run: doctl apps create-deployment "$DIGITALOCEAN_APP_ID" --wait
