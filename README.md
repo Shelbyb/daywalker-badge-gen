@@ -122,7 +122,7 @@ Here are some examples using different sources, styles, and options:
 
 ## 🚀 Use the hosted service
 
-Open the [Badgesmith editor](https://badge.daywalker.dev/editor) to design a badge and copy Markdown, HTML, URL, or React output. The [catalogue](https://badge.daywalker.dev/catalogue) contains ready-made examples and [/icons](https://badge.daywalker.dev/icons) lets you browse available icons.
+Open the [Badgesmith editor](https://badge.daywalker.dev/editor) to design a badge and copy Markdown, HTML, URL, React, Vue, or Astro output. The [catalogue](https://badge.daywalker.dev/catalogue) contains ready-made examples and [/icons](https://badge.daywalker.dev/icons) lets you browse available icons. Use [/boards](https://badge.daywalker.dev/boards) to create badge packs, import existing badge URLs, drag badges into rows or grids, save a local brand kit, and generate a hosted collection image.
 
 The hosted service is free to use and requires no account. Boards are saved only in your browser's local storage.
 
@@ -206,6 +206,8 @@ GITHUB_WEBHOOK_SECRET=use-a-random-secret
 ```
 
 The app token is minted server-side and never appears in badge URLs or SVG output.
+
+The App only needs read access to repository metadata, contents, and Actions for private badges. The optional Badgesmith GitHub Action updates a README with the workflow&apos;s own `GITHUB_TOKEN`; it does not require additional GitHub App permissions.
 
 ### Self-hosted App: setup checklist
 

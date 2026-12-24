@@ -8,6 +8,7 @@ import { IconPicker } from "./IconPicker";
 import { SaveToBoard } from "./SaveToBoard";
 import { SnippetTabs } from "./SnippetTabs";
 import { StylePicker } from "./StylePicker";
+import { BADGE_PACK_PRESETS } from "@/lib/presets";
 
 type Mode = "static" | "live";
 type SourceId = keyof typeof PROVIDER_MAP | "json" | "series";
@@ -43,7 +44,7 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
       q.set("v", seriesText);
       p = `/s/series/${encodeURIComponent(metric.replace(/ /g, "_") || "value")}`;
     } else if (source === "website") {
-      p = `/s/website/status/${encodeURIComponent(args)}`;
+      p = `/s/website/${encodeURIComponent(metric)}/${encodeURIComponent(args)}`;
     } else {
       p = `/s/${source}/${encodeURIComponent(metric)}/${args.split("/").filter(Boolean).map(encodeURIComponent).join("/")}`;
     }
@@ -69,6 +70,22 @@ export function Editor({ initial }: { initial: BadgeSpec }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
       <div className="space-y-6">
+        <section className="rounded-xl border border-line bg-surface p-4">
+          <h2 className="mb-1 text-sm font-semibold">Start from a preset</h2>
+          <p className="mb-3 text-xs text-muted">Apply a visual direction without losing control of the individual settings.</p>
+          <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
+            {[
+              ["Default", "A clean gradient status badge", { style: "gradient", segments: [{ text: "status" }, { text: "stable", color: "#6366f1" }] }],
+              ["Terminal", "Great for developer tooling", { style: "terminal", segments: [{ text: "build" }, { text: "passing", color: "#2ea44f", icon: "github" }] }],
+              ["Neon", "High-contrast monitoring badge", { style: "neon", segments: [{ text: "uptime" }, { text: "99.98%", color: "#39ff14" }] }],
+            ].map(([name, description, value]) => (
+              <button key={String(name)} className="rounded-lg border border-line p-3 text-left hover:border-accent" onClick={() => patch(value as Partial<BadgeSpec>)}>
+                <span className="block text-sm font-medium">{String(name)}</span><span className="text-xs text-muted">{String(description)}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted">Pack templates: {BADGE_PACK_PRESETS.map((p) => p.name).join(" · ")}</p>
+        </section>
         <section aria-label="Preview" className="rounded-xl border border-line bg-surface p-6">
           <div className="flex min-h-16 items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}

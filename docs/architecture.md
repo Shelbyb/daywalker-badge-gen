@@ -14,4 +14,4 @@ Provider credentials remain server-only. They are never accepted from badge URLs
 
 ## State
 
-Anonymous boards use browser storage. GitHub accounts and private badge definitions use PostgreSQL. Push metrics and distributed rate limits use Redis/Valkey when `REDIS_URL` is configured. Without Redis, rate limiting falls back to a best-effort per-process guard.
+Anonymous boards, drag-and-drop section layouts, and brand kits use browser storage. Collection images are stateless SVGs built from encoded badge paths. GitHub accounts and private badge definitions use PostgreSQL. Push metrics, distributed rate limits, and privacy-safe aggregate badge analytics use Redis/Valkey when `REDIS_URL` is configured. Without Redis, rate limiting and analytics are disabled or fall back to best-effort behavior.
