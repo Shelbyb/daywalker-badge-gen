@@ -379,6 +379,42 @@ pnpm build
 
 Please open an issue before large changes. Security issues should follow [SECURITY.md](SECURITY.md) rather than being posted publicly.
 
+### Supported services
+
+Badgesmith currently supports these services and ecosystems. Optional integrations only activate when their required server-side credentials are configured.
+
+#### 🧑‍💻 Source control and CI
+
+| Service | Service | Service |
+|---|---|---|
+| ![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white) GitHub | ![GitLab](https://img.shields.io/badge/GitLab-FC6D26?logo=gitlab&logoColor=white) GitLab | ![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?logo=githubsponsors&logoColor=white) GitHub Sponsors |
+| ![Codecov](https://img.shields.io/badge/Codecov-F01F7A?logo=codecov&logoColor=white) Codecov | ![Checkly](https://img.shields.io/badge/Checkly-1F2937?logo=checkly&logoColor=white) Checkly | ![Semgrep](https://img.shields.io/badge/Semgrep-11B981?logo=semgrep&logoColor=white) Semgrep |
+| ![Sonar](https://img.shields.io/badge/Sonar-4E9BCD?logo=sonar&logoColor=white) SonarQube / SonarCloud | ![Snyk](https://img.shields.io/badge/Snyk-4C4A73?logo=snyk&logoColor=white) Snyk | ![OpenSSF](https://img.shields.io/badge/OpenSSF-2D2D2D?logo=openssf&logoColor=white) OpenSSF Scorecard |
+
+#### 📦 Packages, registries, and containers
+
+| Service | Service | Service |
+|---|---|---|
+| ![npm](https://img.shields.io/badge/npm-CB3837?logo=npm&logoColor=white) npm | ![PyPI](https://img.shields.io/badge/PyPI-3775A9?logo=pypi&logoColor=white) PyPI | ![Rust](https://img.shields.io/badge/crates.io-000000?logo=rust&logoColor=white) crates.io |
+| ![RubyGems](https://img.shields.io/badge/RubyGems-CC342D?logo=rubygems&logoColor=white) RubyGems | ![NuGet](https://img.shields.io/badge/NuGet-004880?logo=nuget&logoColor=white) NuGet | ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) Maven Central |
+| ![Packagist](https://img.shields.io/badge/Packagist-8892BF?logo=packagist&logoColor=white) Packagist | ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?logo=terraform&logoColor=white) Terraform Registry | ![Homebrew](https://img.shields.io/badge/Homebrew-FBB040?logo=homebrew&logoColor=black) Homebrew |
+| ![Anaconda](https://img.shields.io/badge/Conda-44A833?logo=anaconda&logoColor=white) Conda | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) Docker Hub | ![Google](https://img.shields.io/badge/deps.dev-4285F4?logo=google&logoColor=white) deps.dev |
+
+#### 🧩 Extensions and marketplaces
+
+| Service | Service | Service |
+|---|---|---|
+| ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?logo=visualstudiocode&logoColor=white) VS Code Marketplace | ![Firefox](https://img.shields.io/badge/Firefox-FF7139?logo=firefoxbrowser&logoColor=white) Firefox Add-ons | ![Open VSX](https://img.shields.io/badge/Open_VSX-DA70D6?logo=openvscode&logoColor=white) Open VSX |
+| ![JetBrains](https://img.shields.io/badge/JetBrains-000000?logo=jetbrains&logoColor=white) JetBrains Marketplace | — | — |
+
+#### 🛡️ Security, monitoring, and funding
+
+| Service | Service | Service |
+|---|---|---|
+| ![OSV](https://img.shields.io/badge/OSV-2D2D2D?logo=openssf&logoColor=white) OSV.dev | ![UptimeRobot](https://img.shields.io/badge/UptimeRobot-1ABC9C?logo=uptimerobot&logoColor=white) UptimeRobot | ![Pingdom](https://img.shields.io/badge/Pingdom-FFF?logo=pingdom&logoColor=black) Pingdom |
+| ![Better Stack](https://img.shields.io/badge/Better_Stack-000000?logo=betterstack&logoColor=white) Better Stack | ![Open Collective](https://img.shields.io/badge/Open_Collective-7F4F24?logo=opencollective&logoColor=white) Open Collective | ![Patreon](https://img.shields.io/badge/Patreon-FF424D?logo=patreon&logoColor=white) Patreon |
+| ![JSON](https://img.shields.io/badge/JSON-000000?logo=json&logoColor=white) Public JSON endpoints | 📈 Custom series | 📤 Push-your-own metrics |
+
 ## 📄 License and third-party notices
 
 Badgesmith source code is available under the [MIT License](LICENSE). Third-party software and icon assets remain subject to their own licenses; see [NOTICE.md](NOTICE.md). Font Awesome Free and Pro have separate license terms, and brand names and logos belong to their respective owners.
