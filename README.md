@@ -379,7 +379,7 @@ pnpm build
 
 Please open an issue before large changes. Security issues should follow [SECURITY.md](SECURITY.md) rather than being posted publicly.
 
-### Supported services
+### 🧰 Supported services
 
 Badgesmith currently supports these services and ecosystems. Optional integrations only activate when their required server-side credentials are configured.
 
