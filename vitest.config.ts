@@ -6,8 +6,9 @@ export default defineConfig({
     include: ["tests/**/*.test.ts", "lib/**/*.test.ts"],
     coverage: {
       provider: "v8",
+      reporter: ["text", "json-summary"],
       include: ["lib/auth-crypto.ts"],
-      thresholds: { lines: 90, functions: 90, statements: 90, branches: 80 },
+      thresholds: { lines: 95, functions: 95, statements: 95, branches: 90 },
     },
   },
   resolve: { alias: { "@": path.resolve(__dirname, ".") } },

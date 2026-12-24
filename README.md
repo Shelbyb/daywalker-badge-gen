@@ -8,6 +8,7 @@
   Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
   [![CI](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Shelbyb/daywalker-badge-gen/main/coverage-badge.json)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
   [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
   [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
   [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
@@ -32,7 +33,7 @@
 - [Security and operations](#security-and-operations)
 - [Architecture](#architecture)
 - [Contributing](#contributing)
-- [🧰 Supported services](#-supported-services)
+- [Supported services](#-supported-services)
 - [License and third-party notices](#license-and-third-party-notices)
 
 ## ✨ What you can build
@@ -59,7 +60,7 @@ Available live sources:
 
 ### 🎨 Badge gallery
 
-Here are ten copy-ready examples using different sources, styles, and options:
+Here are some examples using different sources, styles, and options:
 
 | Preview | Copy this |
 |---|---|
