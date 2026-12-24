@@ -1,4 +1,5 @@
 import { codecov } from "./codecov";
+import { docker } from "./docker";
 import { crates } from "./crates";
 import { github } from "./github";
 import { json } from "./json";
@@ -7,6 +8,6 @@ import { pypi } from "./pypi";
 import { series } from "./series";
 import type { Source } from "./types";
 
-export const SOURCES: Record<string, Source> = { github, npm, pypi, crates, codecov, json, series };
+export const SOURCES: Record<string, Source> = { github, npm, pypi, crates, codecov, docker, json, series };
 export { SourceError } from "./types";
 export type { SourceResult } from "./types";

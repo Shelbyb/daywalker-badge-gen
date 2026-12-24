@@ -10,9 +10,13 @@ interface Repo {
   language: string | null;
   pushed_at: string;
   subscribers_count?: number;
+  size: number;
+  watchers_count: number;
+  contributors_url?: string;
+  created_at: string;
 }
 
-const METRICS = ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions"] as const;
+const METRICS = ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions", "watchers", "size", "age"] as const;
 
 function ago(iso: string): string {
   const d = Math.max(0, Date.now() - new Date(iso).getTime()) / 1000;
@@ -41,6 +45,12 @@ export const github: Source = {
         return { label: "stars", value: compact(r.stargazers_count), numeric: r.stargazers_count, color: "#f59f00", icon: "github" };
       case "forks":
         return { label: "forks", value: compact(r.forks_count), numeric: r.forks_count, color: "#0969da", icon: "github" };
+      case "watchers":
+        return { label: "watchers", value: compact(r.subscribers_count ?? r.watchers_count), numeric: r.subscribers_count ?? r.watchers_count, color: "#7048e8", icon: "github" };
+      case "size":
+        return { label: "repo size", value: `${compact(r.size)} MB`, numeric: r.size, color: "#868e96", icon: "github" };
+      case "age":
+        return { label: "repo age", value: ago(r.created_at), color: "#12b886", icon: "github" };
       case "issues":
         return { label: "issues", value: compact(r.open_issues_count), color: r.open_issues_count ? "#e8590c" : "#2ea44f" };
       case "license":
