@@ -22,11 +22,11 @@
   <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
 </p>
-
-> [!Note]Get Started
-> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) - <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
 
+> [!Note] 
+> <div align="center"> 🔗 **Try it:** <a href="https://badge.daywalker.dev" target="_blank">Badgesmith<a/> - <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> 
+> **Install:** <a href="https://github.com/apps/badgesmith" target="_blank">GitHub App</a></div>
 
 ## 🧭 Contents
 
