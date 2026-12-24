@@ -7,11 +7,12 @@
 
   Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
-  [![CI](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
   [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Shelbyb/daywalker-badge-gen/main/coverage-badge.json)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
-  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-  [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
+  [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
+  [![Next.js](https://badge.daywalker.dev/b/pill/Next.js/16.svg?c=,000000&i=,nextdotjs)](https://nextjs.org/)
+  [![React](https://badge.daywalker.dev/b/pill/React/19.svg?c=,61dafb&i=,react)](https://react.dev/)
+  [![License: MIT](https://badge.daywalker.dev/b/pill/license/MIT.svg?c=,6366f1&i=,opensourceinitiative)](LICENSE)
 
   <p>
   <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main"><img src="https://www.deploytodo.com/do-btn-blue.svg" alt="Deploy to DigitalOcean" height="36"></a>
