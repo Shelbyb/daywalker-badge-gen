@@ -1,10 +1,12 @@
 import { Resend } from "resend";
 import { allowRequest, clientKey } from "@/lib/rate-limit";
 import { logError, logEvent } from "@/lib/observability";
+import { featureEnabled } from "@/lib/features";
 
 const MAX_MESSAGE = 5000;
 
 export async function POST(req: Request) {
+  if (!featureEnabled("contact")) return new Response("Not found", { status: 404 });
   if (!allowRequest(clientKey(req, "contact"), 5, 10 * 60_000)) return new Response("Too many requests", { status: 429 });
   const form = await req.formData();
   const topic = String(form.get("topic") ?? "Other");
