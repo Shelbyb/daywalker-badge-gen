@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { featureEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Terms of Service" };
 
 export default function TermsPage() {
+  if (!featureEnabled("legal")) notFound();
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 leading-7">
       <p className="mb-3 text-sm font-medium text-accent">Draft for review</p>
@@ -16,7 +19,7 @@ export default function TermsPage() {
         <section><h2 className="mb-2 text-xl font-semibold">User-provided URLs and content</h2><p>You are responsible for URLs, labels, links, and other values you submit. Do not submit secrets or confidential information. Generated badges are public when their URLs are shared and may be cached by browsers, CDNs, and README proxies.</p></section>
         <section><h2 className="mb-2 text-xl font-semibold">Availability and changes</h2><p>The service is provided on an as-available basis. Features, sources, limits, and URLs may change or be discontinued. We may suspend access to protect the service or respond to abuse.</p></section>
         <section><h2 className="mb-2 text-xl font-semibold">Disclaimer and liability</h2><p>To the extent permitted by law, Badgesmith is provided without warranties, and the operator is not liable for indirect, incidental, or consequential losses arising from use of the service.</p></section>
-        <section><h2 className="mb-2 text-xl font-semibold">Contact</h2><p>Questions about these terms may be sent through our <a className="text-accent underline" href="/contact">contact form</a>.</p></section>
+        <section><h2 className="mb-2 text-xl font-semibold">Contact</h2><p>Questions about these terms may be sent {featureEnabled("contact") ? <>through our <a className="text-accent underline" href="/contact">contact form</a>.</> : "using the contact method provided by the site operator."}</p></section>
       </div>
     </main>
   );
