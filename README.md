@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Shelbyb/daywalker-service-auth/main/public/brand/logo-512.png" alt="Daywalker" width="160">
+  <img src="public/brand/logo-512.png" alt="Daywalker" width="160">
 
   # Badgesmith
 
@@ -8,36 +8,58 @@
   Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
   [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
-  [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Shelbyb/daywalker-badge-gen/main/coverage-badge.json)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
-  [![Status](https://badge.daywalker.dev/s/json/status?url=https%3A%2F%2Fbadge.daywalker.dev%2Fapi%2Fhealth&path=%24.status&style=pill)](https://badge.daywalker.dev/api/health)
+  [![Coverage](https://badge.daywalker.dev/b/pill/coverage/100%25.svg?c=,2ea44f&i=,shieldcheck)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![status: stable](https://badge.daywalker.dev/s/json/Status?c=%2Ca056d2&ic=ff0000&style=terminal&url=https%3A%2F%2Fbadge.daywalker.dev%2Fapi%2Fhealth&path=%24.status)](https://badge.daywalker.dev/)
 
   [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
   [![Next.js](https://badge.daywalker.dev/b/pill/Next.js/16.svg?c=,000000&i=,nextdotjs)](https://nextjs.org/)
   [![React](https://badge.daywalker.dev/b/pill/React/19.svg?c=,61dafb&i=,react)](https://react.dev/)
   [![License: MIT](https://badge.daywalker.dev/b/pill/license/MIT.svg?c=,6366f1&i=,opensourceinitiative)](LICENSE)
 
+
   <p>
   <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main"><img src="https://www.deploytodo.com/do-btn-blue.svg" alt="Deploy to DigitalOcean" height="36"></a>
   <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
 </p>
+
+> [!TIP]
+> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) · 🐙 **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
+
 
 ## 🧭 Contents
 
-- [What you can build](#what-you-can-build)
-- [Use the hosted service](#use-the-hosted-service)
-- [Badge URL reference](#badge-url-reference)
-- [GitHub App integration](#github-app-integration)
-- [One-click deployment](#one-click-deployment)
-- [Run locally](#run-locally)
-- [Self-host with Docker](#self-host-with-docker)
-- [Configuration](#configuration)
-- [Security and operations](#security-and-operations)
-- [Architecture](#architecture)
-- [Contributing](#contributing)
-- [Supported services](#-supported-services)
-- [License and third-party notices](#license-and-third-party-notices)
+- [Badgesmith](#badgesmith)
+  - [🧭 Contents](#-contents)
+  - [✨ What you can build](#-what-you-can-build)
+    - [🎨 Badge gallery](#-badge-gallery)
+  - [🚀 Use the hosted service](#-use-the-hosted-service)
+  - [🔗 Badge URL reference](#-badge-url-reference)
+    - [🧱 Static badges](#-static-badges)
+    - [📡 Live badges](#-live-badges)
+  - [🔐 GitHub App integration](#-github-app-integration)
+    - [Hosted Badgesmith: install and use](#hosted-badgesmith-install-and-use)
+    - [Self-hosted App: setup checklist](#self-hosted-app-setup-checklist)
+    - [Optional webhook: faster refreshes](#optional-webhook-faster-refreshes)
+    - [GitHub Actions workflow example](#github-actions-workflow-example)
+  - [☁️ One-click deployment](#️-one-click-deployment)
+    - [🪰 Fly.io](#-flyio)
+    - [✅ After deployment](#-after-deployment)
+  - [💻 Run locally](#-run-locally)
+  - [🐳 Self-host with Docker](#-self-host-with-docker)
+  - [⚙️ Configuration](#️-configuration)
+  - [🛡️ Security and operations](#️-security-and-operations)
+  - [📤 Push your own metric](#-push-your-own-metric)
+  - [🧩 Architecture](#-architecture)
+    - [Optional provider credentials](#optional-provider-credentials)
+  - [🤝 Contributing](#-contributing)
+  - [🧰 Supported services](#-supported-services)
+      - [🧑‍💻 Source control and CI](#-source-control-and-ci)
+      - [📦 Packages, registries, and containers](#-packages-registries-and-containers)
+      - [🧩 Extensions and marketplaces](#-extensions-and-marketplaces)
+      - [🛡️ Security, monitoring, and funding](#️-security-monitoring-and-funding)
+  - [📄 License and third-party notices](#-license-and-third-party-notices)
 
 ## ✨ What you can build
 
@@ -411,33 +433,33 @@ Badgesmith currently supports these services and ecosystems. Optional integratio
 
 | Service | Service | Service |
 |---|---|---|
-| ![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white) GitHub | ![GitLab](https://img.shields.io/badge/GitLab-FC6D26?logo=gitlab&logoColor=white) GitLab | ![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?logo=githubsponsors&logoColor=white) GitHub Sponsors |
-| ![Codecov](https://img.shields.io/badge/Codecov-F01F7A?logo=codecov&logoColor=white) Codecov | ![Checkly](https://img.shields.io/badge/Checkly-1F2937?logo=checkly&logoColor=white) Checkly | ![Semgrep](https://img.shields.io/badge/Semgrep-11B981?logo=semgrep&logoColor=white) Semgrep |
-| ![Sonar](https://img.shields.io/badge/Sonar-4E9BCD?logo=sonar&logoColor=white) SonarQube / SonarCloud | ![Snyk](https://img.shields.io/badge/Snyk-4C4A73?logo=snyk&logoColor=white) Snyk | ![OpenSSF](https://img.shields.io/badge/OpenSSF-2D2D2D?logo=openssf&logoColor=white) OpenSSF Scorecard |
+| 🐙 GitHub | 🦊 GitLab | 💖 GitHub Sponsors |
+| 🧪 Codecov | ✅ Checkly | 🔍 Semgrep |
+| 🔵 SonarQube / SonarCloud | 🛡️ Snyk | 🔐 OpenSSF Scorecard |
 
 #### 📦 Packages, registries, and containers
 
 | Service | Service | Service |
 |---|---|---|
-| ![npm](https://img.shields.io/badge/npm-CB3837?logo=npm&logoColor=white) npm | ![PyPI](https://img.shields.io/badge/PyPI-3775A9?logo=pypi&logoColor=white) PyPI | ![Rust](https://img.shields.io/badge/crates.io-000000?logo=rust&logoColor=white) crates.io |
-| ![RubyGems](https://img.shields.io/badge/RubyGems-CC342D?logo=rubygems&logoColor=white) RubyGems | ![NuGet](https://img.shields.io/badge/NuGet-004880?logo=nuget&logoColor=white) NuGet | ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) Maven Central |
-| ![Packagist](https://img.shields.io/badge/Packagist-8892BF?logo=packagist&logoColor=white) Packagist | ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?logo=terraform&logoColor=white) Terraform Registry | ![Homebrew](https://img.shields.io/badge/Homebrew-FBB040?logo=homebrew&logoColor=black) Homebrew |
-| ![Anaconda](https://img.shields.io/badge/Conda-44A833?logo=anaconda&logoColor=white) Conda | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) Docker Hub | ![Google](https://img.shields.io/badge/deps.dev-4285F4?logo=google&logoColor=white) deps.dev |
+| 📦 npm | 🐍 PyPI | 🦀 crates.io |
+| 💎 RubyGems | 🟣 NuGet | ☕ Maven Central |
+| 🧰 Packagist | 🏗️ Terraform Registry | 🍺 Homebrew |
+| 🐍 Conda | 🐳 Docker Hub | 🔎 deps.dev |
 
 #### 🧩 Extensions and marketplaces
 
 | Service | Service | Service |
 |---|---|---|
-| ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?logo=visualstudiocode&logoColor=white) VS Code Marketplace | ![Firefox](https://img.shields.io/badge/Firefox-FF7139?logo=firefoxbrowser&logoColor=white) Firefox Add-ons | ![Open VSX](https://img.shields.io/badge/Open_VSX-DA70D6?logo=openvscode&logoColor=white) Open VSX |
-| ![JetBrains](https://img.shields.io/badge/JetBrains-000000?logo=jetbrains&logoColor=white) JetBrains Marketplace | — | — |
+| 🧩 VS Code Marketplace | 🦊 Firefox Add-ons | 🧩 Open VSX |
+| 💡 JetBrains Marketplace | — | — |
 
 #### 🛡️ Security, monitoring, and funding
 
 | Service | Service | Service |
 |---|---|---|
-| ![OSV](https://img.shields.io/badge/OSV-2D2D2D?logo=openssf&logoColor=white) OSV.dev | ![UptimeRobot](https://img.shields.io/badge/UptimeRobot-1ABC9C?logo=uptimerobot&logoColor=white) UptimeRobot | ![Pingdom](https://img.shields.io/badge/Pingdom-FFF?logo=pingdom&logoColor=black) Pingdom |
-| ![Better Stack](https://img.shields.io/badge/Better_Stack-000000?logo=betterstack&logoColor=white) Better Stack | ![Open Collective](https://img.shields.io/badge/Open_Collective-7F4F24?logo=opencollective&logoColor=white) Open Collective | ![Patreon](https://img.shields.io/badge/Patreon-FF424D?logo=patreon&logoColor=white) Patreon |
-| ![JSON](https://img.shields.io/badge/JSON-000000?logo=json&logoColor=white) Public JSON endpoints | 📈 Custom series | 📤 Push-your-own metrics |
+| 🛡️ OSV.dev | 🤖 UptimeRobot | 📈 Pingdom |
+| ⚡ Better Stack | 🤝 Open Collective | ❤️ Patreon |
+| 🧾 Public JSON endpoints | 📈 Custom series | 📤 Push-your-own metrics |
 
 ## 📄 License and third-party notices
 
