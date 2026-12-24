@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Shelbyb/daywalker-service-auth/main/public/brand/logo-512.png" alt="Daywalker" width="160">
+  <img src="public/brand/logo-512.png" alt="Daywalker" width="160">
 
   # Badgesmith
 
@@ -7,32 +7,59 @@
 
   Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
-  [![CI](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
-  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-  [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1.svg)](LICENSE)
+  [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![Coverage](https://badge.daywalker.dev/b/pill/coverage/100%25.svg?c=,2ea44f&i=,shieldcheck)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![status: stable](https://badge.daywalker.dev/s/json/Status?c=%2Ca056d2&ic=ff0000&style=terminal&url=https%3A%2F%2Fbadge.daywalker.dev%2Fapi%2Fhealth&path=%24.status)](https://badge.daywalker.dev/)
+
+  [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
+  [![Next.js](https://badge.daywalker.dev/b/pill/Next.js/16.svg?c=,000000&i=,nextdotjs)](https://nextjs.org/)
+  [![React](https://badge.daywalker.dev/b/pill/React/19.svg?c=,61dafb&i=,react)](https://react.dev/)
+  [![License: MIT](https://badge.daywalker.dev/b/pill/license/MIT.svg?c=,6366f1&i=,opensourceinitiative)](LICENSE)
+
 
   <p>
   <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/Shelbyb/daywalker-badge-gen/tree/main"><img src="https://www.deploytodo.com/do-btn-blue.svg" alt="Deploy to DigitalOcean" height="36"></a>
   <a href="https://render.com/deploy?repo=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="36"></a>
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
 </p>
+
+> [!Note]Get Started
+> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) - <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
+
 
 ## 🧭 Contents
 
-- [What you can build](#what-you-can-build)
-- [Use the hosted service](#use-the-hosted-service)
-- [Badge URL reference](#badge-url-reference)
-- [GitHub App integration](#github-app-integration)
-- [One-click deployment](#one-click-deployment)
-- [Run locally](#run-locally)
-- [Self-host with Docker](#self-host-with-docker)
-- [Configuration](#configuration)
-- [Security and operations](#security-and-operations)
-- [Architecture](#architecture)
-- [Contributing](#contributing)
-- [License and third-party notices](#license-and-third-party-notices)
+- [Badgesmith](#badgesmith)
+  - [🧭 Contents](#-contents)
+  - [✨ What you can build](#-what-you-can-build)
+    - [🎨 Badge gallery](#-badge-gallery)
+  - [🚀 Use the hosted service](#-use-the-hosted-service)
+  - [🔗 Badge URL reference](#-badge-url-reference)
+    - [🧱 Static badges](#-static-badges)
+    - [📡 Live badges](#-live-badges)
+  - [🔐 GitHub App integration](#-github-app-integration)
+    - [Hosted Badgesmith: install and use](#hosted-badgesmith-install-and-use)
+    - [Self-hosted App: setup checklist](#self-hosted-app-setup-checklist)
+    - [Optional webhook: faster refreshes](#optional-webhook-faster-refreshes)
+    - [GitHub Actions workflow example](#github-actions-workflow-example)
+  - [☁️ One-click deployment](#️-one-click-deployment)
+    - [🪰 Fly.io](#-flyio)
+    - [✅ After deployment](#-after-deployment)
+  - [💻 Run locally](#-run-locally)
+  - [🐳 Self-host with Docker](#-self-host-with-docker)
+  - [⚙️ Configuration](#️-configuration)
+  - [🛡️ Security and operations](#️-security-and-operations)
+  - [📤 Push your own metric](#-push-your-own-metric)
+  - [🧩 Architecture](#-architecture)
+    - [Optional provider credentials](#optional-provider-credentials)
+  - [🤝 Contributing](#-contributing)
+  - [🧰 Supported services](#-supported-services)
+      - [🧑‍💻 Source control and CI](#-source-control-and-ci)
+      - [📦 Packages, registries, and containers](#-packages-registries-and-containers)
+      - [🧩 Extensions and marketplaces](#-extensions-and-marketplaces)
+      - [🛡️ Security, monitoring, and funding](#️-security-monitoring-and-funding)
+  - [📄 License and third-party notices](#-license-and-third-party-notices)
 
 ## ✨ What you can build
 
@@ -58,20 +85,39 @@ Available live sources:
 
 ### 🎨 Badge gallery
 
-Here are ten copy-ready examples using different sources, styles, and options:
+Here are some examples using different sources, styles, and options:
 
-| Preview | Markdown |
+| Preview | Copy this |
 |---|---|
-| ![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f) | `![build](https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f)` |
-| ![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient) | `![stars](https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient)` |
-| ![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus) | `![npm](https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus)` |
-| ![downloads](https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon) | `![downloads](https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon)` |
-| ![PyPI](https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline) | `![PyPI](https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline)` |
-| ![crate](https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro) | `![crate](https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro)` |
-| ![coverage](https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill) | `![coverage](https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill)` |
-| ![release](https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal) | `![release](https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal)` |
-| ![trend](https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green) | `![trend](https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green)` |
-| ![icon](https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal) | `![icon](https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal)` |
+| <img src="https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f" alt="build" height="32"> | `![build][build]` |
+| <img src="https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient" alt="stars" height="32"> | `![stars][stars]` |
+| <img src="https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus" alt="npm" height="32"> | `![npm][npm]` |
+| <img src="https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon" alt="downloads" height="32"> | `![downloads][downloads]` |
+| <img src="https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline" alt="PyPI" height="32"> | `![PyPI][pypi]` |
+| <img src="https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro" alt="crate" height="32"> | `![crate][crate]` |
+| <img src="https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill" alt="coverage" height="32"> | `![coverage][coverage]` |
+| <img src="https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal" alt="release" height="32"> | `![release][release]` |
+| <img src="https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green" alt="trend" height="32"> | `![trend][trend]` |
+| <img src="https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal" alt="icon" height="32"> | `![icon][icon]` |
+| <img src="https://badge.daywalker.dev/b/glossy/coverage/98.4%25.svg?c=,2ea44f&i=,shieldcheck" alt="coverage" height="32"> | `![quality][quality]` |
+| <img src="https://badge.daywalker.dev/b/neon/api/healthy.svg?c=,00d4ff&i=,activity" alt="api" height="32"> | `![api][api]` |
+| <img src="https://badge.daywalker.dev/b/gradient/downloads/12.8k.svg?c=,7c3aed&i=,download" alt="downloads" height="32"> | `![downloads-total][downloads-total]` |
+| <img src="https://badge.daywalker.dev/b/retro/license/MIT.svg?c=,f59f00&i=,opensourceinitiative" alt="license" height="32"> | `![license][license]` |
+
+[build]: https://badge.daywalker.dev/b/pill/build/passing.svg?c=,2ea44f
+[stars]: https://badge.daywalker.dev/s/github/stars/vercel/next.js.svg?style=gradient
+[npm]: https://badge.daywalker.dev/s/npm/version/react.svg?style=flatplus
+[downloads]: https://badge.daywalker.dev/s/npm/downloads/react.svg?style=neon
+[pypi]: https://badge.daywalker.dev/s/pypi/version/requests.svg?style=outline
+[crate]: https://badge.daywalker.dev/s/crates/version/serde.svg?style=retro
+[coverage]: https://badge.daywalker.dev/s/codecov/coverage/vercel/next.js.svg?style=pill
+[release]: https://badge.daywalker.dev/s/github/release/vercel/next.js.svg?style=minimal
+[trend]: https://badge.daywalker.dev/b/ribbon/performance/92.svg?s=70,76,81,88,92&ts=75,90&tc=red,orange,green
+[icon]: https://badge.daywalker.dev/b/terminal/status/online.svg?i=github,terminal
+[quality]: https://badge.daywalker.dev/b/glossy/coverage/98.4%25.svg?c=,2ea44f&i=,shieldcheck
+[api]: https://badge.daywalker.dev/b/neon/api/healthy.svg?c=,00d4ff&i=,activity
+[downloads-total]: https://badge.daywalker.dev/b/gradient/downloads/12.8k.svg?c=,7c3aed&i=,download
+[license]: https://badge.daywalker.dev/b/retro/license/MIT.svg?c=,f59f00&i=,opensourceinitiative
 
 ## 🚀 Use the hosted service
 
@@ -336,6 +382,26 @@ Embed the public read-only badge URL with `https://badges.example.com/m/acme/bui
 
 ## 🧩 Architecture
 
+### Optional provider credentials
+
+These integrations are disabled unless their server-only credentials are configured. Never put provider tokens in badge URLs, browser code, or client-side environment variables.
+
+| Provider | Variable | Example route |
+|---|---|---|
+| GitHub Sponsors | Existing GitHub App or `GITHUB_TOKEN` | `/s/sponsors/sponsors/<github-user>` |
+| UptimeRobot | `UPTIMEROBOT_API_KEY` | `/s/uptimerobot/status/<monitor-id>` |
+| Better Stack | `BETTERSTACK_API_TOKEN` | `/s/betterstack/status/<monitor-id>` |
+| Checkly | `CHECKLY_API_KEY` | `/s/checkly/status/<check-id>` |
+| Pingdom | `PINGDOM_API_TOKEN` | `/s/pingdom/status/<check-id>` |
+| SonarQube/SonarCloud | `SONAR_TOKEN`, optional `SONAR_URL` | `/s/sonarqube/quality/<project-key>` |
+| Semgrep | `SEMGREP_API_TOKEN` | `/s/semgrep/status/<deployment>` |
+| Snyk | `SNYK_API_TOKEN` | `/s/snyk/issues/<org-id>` |
+| Open Collective | optional `OPENCOLLECTIVE_API_KEY` | `/s/opencollective/backers/<slug>` |
+| Patreon | `PATREON_API_TOKEN` | `/s/patreon/patrons/<campaign-id>` |
+| JetBrains Marketplace | optional `JETBRAINS_API_TOKEN` | `/s/jetbrains/downloads/<plugin-id>` |
+
+Provider API limits and response fields can change independently of Badgesmith. Keep these adapters behind your own rate limits and verify them against the provider account used by your deployment.
+
 - `app/b` — deterministic SVG badge route handlers
 - `app/s` — live source badge route handlers
 - `app/api` — icons, contact, and GitHub webhook APIs
@@ -358,6 +424,42 @@ pnpm build
 ```
 
 Please open an issue before large changes. Security issues should follow [SECURITY.md](SECURITY.md) rather than being posted publicly.
+
+## 🧰 Supported services
+
+Badgesmith currently supports these services and ecosystems. Optional integrations only activate when their required server-side credentials are configured.
+
+#### 🧑‍💻 Source control and CI
+
+| Service | Service | Service |
+|---|---|---|
+| 🐙 GitHub | 🦊 GitLab | 💖 GitHub Sponsors |
+| 🧪 Codecov | ✅ Checkly | 🔍 Semgrep |
+| 🔵 SonarQube / SonarCloud | 🛡️ Snyk | 🔐 OpenSSF Scorecard |
+
+#### 📦 Packages, registries, and containers
+
+| Service | Service | Service |
+|---|---|---|
+| 📦 npm | 🐍 PyPI | 🦀 crates.io |
+| 💎 RubyGems | 🟣 NuGet | ☕ Maven Central |
+| 🧰 Packagist | 🏗️ Terraform Registry | 🍺 Homebrew |
+| 🐍 Conda | 🐳 Docker Hub | 🔎 deps.dev |
+
+#### 🧩 Extensions and marketplaces
+
+| Service | Service | Service |
+|---|---|---|
+| 🧩 VS Code Marketplace | 🦊 Firefox Add-ons | 🧩 Open VSX |
+| 💡 JetBrains Marketplace | — | — |
+
+#### 🛡️ Security, monitoring, and funding
+
+| Service | Service | Service |
+|---|---|---|
+| 🛡️ OSV.dev | 🤖 UptimeRobot | 📈 Pingdom |
+| ⚡ Better Stack | 🤝 Open Collective | ❤️ Patreon |
+| 🧾 Public JSON endpoints | 📈 Custom series | 📤 Push-your-own metrics |
 
 ## 📄 License and third-party notices
 
