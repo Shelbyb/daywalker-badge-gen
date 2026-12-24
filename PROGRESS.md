@@ -1,8 +1,12 @@
 # Progress
 
-**Next action:** ALL PHASES DONE. Optional follow-ups: deploy config (vercel), richer OG image, tests, rename project.
+**Next action:** CI/release pnpm setup and clean typecheck fixed. Optional follow-ups: deploy config (vercel), richer OG image, tests, rename project.
 
 Update this file after every task. Commit after every task.
+
+## Maintenance
+- [x] Fix conflicting pnpm versions in CI and release workflows
+- [x] Generate Next.js route types before typechecking
 
 ## Phase 0: Scaffold
 - [x] create-next-app (TS, Tailwind v4, App Router, pnpm)
