@@ -53,6 +53,7 @@
   - [📤 Push your own metric](#-push-your-own-metric)
   - [🧩 Architecture](#-architecture)
     - [Optional provider credentials](#optional-provider-credentials)
+  - [📚 Documentation](#-documentation)
   - [🤝 Contributing](#-contributing)
   - [🧰 Supported services](#-supported-services)
       - [🧑‍💻 Source control and CI](#-source-control-and-ci)
@@ -381,6 +382,14 @@ Embed the public read-only badge URL with `https://badges.example.com/m/acme/bui
 ```
 
 ## 🧩 Architecture
+
+For deeper implementation and operations guidance, see the [documentation](docs/architecture.md):
+
+- [Architecture](docs/architecture.md) — request flow, rendering, caching, and state
+- [Security model](docs/security.md) — SSRF protections, credentials, sessions, forms, and webhooks
+- [Configuration](docs/configuration.md) — environment and infrastructure settings
+- [API reference](docs/api.md) — badge, health, and push-metric endpoints
+- [Operations runbook](docs/operations.md) — deployments, health checks, incidents, and releases
 
 ### Optional provider credentials
 
