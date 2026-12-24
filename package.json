@@ -7,16 +7,18 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "typecheck": "next typegen && tsc --noEmit",
     "fa:pack": "node scripts/fa-pack.mjs"
   },
   "dependencies": {
+    "@marsidev/react-turnstile": "^1.1.0",
     "next": "16.5.3",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "resend": "^6.9.1",
     "simple-icons": "^16.41.0"
   },
   "devDependencies": {
@@ -25,12 +27,12 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19",
-    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^3.2.4",
     "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@11.21.0",
