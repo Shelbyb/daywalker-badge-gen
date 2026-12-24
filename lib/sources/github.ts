@@ -16,7 +16,7 @@ interface Repo {
   created_at: string;
 }
 
-const METRICS = ["stars", "forks", "issues", "license", "language", "last-commit", "release", "actions", "watchers", "size", "age"] as const;
+const METRICS = ["stars", "forks", "issues", "license", "language", "last-commit", "release", "release-downloads", "actions", "watchers", "size", "age"] as const;
 
 function ago(iso: string): string {
   const d = Math.max(0, Date.now() - new Date(iso).getTime()) / 1000;
@@ -38,6 +38,11 @@ export const github: Source = {
     if (metric === "release") {
       const r = (await cachedApi(`${base}/releases/latest`, true, githubToken)) as { tag_name: string };
       return { label: "release", value: r.tag_name, color: "#0969da", icon: "github" };
+    }
+    if (metric === "release-downloads") {
+      const r = (await cachedApi(`${base}/releases/latest`, true)) as { tag_name: string; assets: { download_count: number }[] };
+      const downloads = r.assets.reduce((sum, asset) => sum + asset.download_count, 0);
+      return { label: "release downloads", value: compact(downloads), numeric: downloads, color: "#0969da", icon: "github" };
     }
     const r = (await cachedApi(base, true, githubToken)) as Repo;
     switch (metric) {
