@@ -9,17 +9,27 @@ function validSignature(body: string, signature: string | null, secret: string):
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+const MAX_WEBHOOK_BYTES = 256 * 1024;
+
 export async function POST(req: Request) {
   const secret = process.env.GITHUB_WEBHOOK_SECRET;
   if (!secret) return new Response("Webhook not configured", { status: 503 });
+  const length = Number(req.headers.get("content-length"));
+  if (Number.isFinite(length) && length > MAX_WEBHOOK_BYTES) return new Response("Payload too large", { status: 413 });
   const body = await req.text();
+  if (Buffer.byteLength(body, "utf8") > MAX_WEBHOOK_BYTES) return new Response("Payload too large", { status: 413 });
   if (!validSignature(body, req.headers.get("x-hub-signature-256"), secret)) return new Response("Invalid signature", { status: 401 });
 
   const event = req.headers.get("x-github-event");
   if (event === "workflow_run" || event === "release" || event === "push") {
-    const payload = JSON.parse(body) as { repository?: { full_name?: string } };
+    let payload: { repository?: { full_name?: string } };
+    try {
+      payload = JSON.parse(body) as { repository?: { full_name?: string } };
+    } catch {
+      return new Response("Invalid JSON", { status: 400 });
+    }
     const repo = payload.repository?.full_name?.toLowerCase();
-    if (repo) revalidateTag(`github:${repo}`, "max");
+    if (repo && /^[\w.-]+\/[\w.-]+$/.test(repo)) revalidateTag(`github:${repo}`, "max");
   }
   return Response.json({ ok: true });
 }
