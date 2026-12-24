@@ -1,13 +1,16 @@
 import { Resend } from "resend";
-import { allowRequest, clientKey } from "@/lib/rate-limit";
+import { allowDistributedRequest, clientKey } from "@/lib/rate-limit";
 import { logError, logEvent } from "@/lib/observability";
 import { featureEnabled } from "@/lib/features";
 
 const MAX_MESSAGE = 5000;
+const MAX_BODY_BYTES = 16_384;
 
 export async function POST(req: Request) {
   if (!featureEnabled("contact")) return new Response("Not found", { status: 404 });
-  if (!allowRequest(clientKey(req, "contact"), 5, 10 * 60_000)) return new Response("Too many requests", { status: 429 });
+  if (!allowDistributedRequest(clientKey(req, "contact"), 5, 10 * 60_000)) return new Response("Too many requests", { status: 429 });
+  const contentLength = Number(req.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) return new Response("Payload too large", { status: 413 });
   const form = await req.formData();
   const topic = String(form.get("topic") ?? "Other");
   const email = String(form.get("email") ?? "").trim();

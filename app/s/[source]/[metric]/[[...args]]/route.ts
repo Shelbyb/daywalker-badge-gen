@@ -3,7 +3,7 @@ import { applyOptions, isStyle } from "@/lib/recipe";
 import { renderBadge } from "@/lib/render";
 import { CACHE, svgResponse } from "@/lib/svg-response";
 import { SOURCES, SourceError, type SourceResult } from "@/lib/sources";
-import { allowRequest, clientKey } from "@/lib/rate-limit";
+import { allowDistributedRequest, clientKey } from "@/lib/rate-limit";
 import { logError } from "@/lib/observability";
 
 const staleResults = new Map<string, { result: SourceResult; at: number }>();
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/s/[source]/[metr
   const style = q.get("style") ?? "flatplus";
   const src = SOURCES[source];
   if (!src || !isStyle(style)) return new Response("Unknown source or style", { status: 404 });
-  if (source === "json" && !allowRequest(clientKey(req, "json"), 30, 60_000)) return new Response("Too many requests", { status: 429 });
+  if (source === "json" && !await allowDistributedRequest(clientKey(req, "json"), 30, 60_000)) return new Response("Too many requests", { status: 429 });
 
   let result: SourceResult;
   let ok = true;
