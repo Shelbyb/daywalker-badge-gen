@@ -2,7 +2,7 @@ import { createSign } from "node:crypto";
 import { SourceError } from "./sources/types";
 
 const TOKEN_TTL_MS = 50 * 60 * 1000;
-let cached: { token: string; expiresAt: number } | undefined;
+let cached: { token: string; expiresAt: number; installationId: string } | undefined;
 
 function appJwt(): string {
   const appId = process.env.GITHUB_APP_ID;
@@ -18,10 +18,10 @@ function appJwt(): string {
 }
 
 /** Returns an installation token for the configured GitHub App. Tokens never leave the server. */
-export async function githubAppToken(): Promise<string | undefined> {
-  const installationId = process.env.GITHUB_APP_INSTALLATION_ID;
+export async function githubAppToken(overrideInstallationId?: string): Promise<string | undefined> {
+  const installationId = overrideInstallationId ?? process.env.GITHUB_APP_INSTALLATION_ID;
   if (!process.env.GITHUB_APP_ID || !process.env.GITHUB_APP_PRIVATE_KEY || !installationId) return undefined;
-  if (cached && cached.expiresAt > Date.now()) return cached.token;
+  if (cached && cached.installationId === installationId && cached.expiresAt > Date.now()) return cached.token;
 
   const res = await fetch(`https://api.github.com/app/installations/${encodeURIComponent(installationId)}/access_tokens`, {
     method: "POST",
@@ -36,7 +36,7 @@ export async function githubAppToken(): Promise<string | undefined> {
   if (!res.ok) throw new SourceError(`GitHub App token ${res.status}`);
   const body = (await res.json()) as { token?: string; expires_at?: string };
   if (!body.token) throw new SourceError("GitHub App token missing");
-  cached = { token: body.token, expiresAt: Math.min(Date.now() + TOKEN_TTL_MS, body.expires_at ? Date.parse(body.expires_at) - 60_000 : Infinity) };
+  cached = { token: body.token, installationId, expiresAt: Math.min(Date.now() + TOKEN_TTL_MS, body.expires_at ? Date.parse(body.expires_at) - 60_000 : Infinity) };
   return body.token;
 }
 
