@@ -1,0 +1,17 @@
+name: Badgesmith
+description: Generate, validate, and publish README badges
+inputs:
+  command: { description: "pack, validate, or publish", required: true, default: validate }
+  repo: { description: "owner/repository", required: false }
+  readme: { description: "README path", required: false, default: README.md }
+  badges: { description: "newline-separated badge URLs", required: false }
+  required: { description: "newline-separated required badge URLs", required: false }
+  endpoint: { description: "Badgesmith origin", required: false, default: https://badge.daywalker.dev }
+  metric: { description: "namespace/name for publish", required: false, default: github/actions }
+  value: { description: "metric value for publish", required: false, default: passing }
+  label: { description: "metric label for publish", required: false, default: status }
+  ttl: { description: "metric TTL in seconds", required: false, default: "3600" }
+  max-age: { description: "maximum accepted badge age in seconds", required: false, default: "86400" }
+runs:
+  using: node20
+  main: dist/index.js

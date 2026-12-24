@@ -8,6 +8,8 @@ const TABS: { id: keyof Snippets; label: string }[] = [
   { id: "html", label: "HTML" },
   { id: "url", label: "URL" },
   { id: "react", label: "React" },
+  { id: "vue", label: "Vue" },
+  { id: "astro", label: "Astro" },
 ];
 
 const noop = () => () => {};

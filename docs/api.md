@@ -12,7 +12,7 @@ Live responses are cacheable SVGs with ETags. Upstream failures may return a sta
 
 ### Website status
 
-`GET /s/website/status/<url>.svg`
+`GET /s/website/<metric>/<url>.svg`
 
 Example:
 
@@ -20,7 +20,12 @@ Example:
 ![website status](https://badge.daywalker.dev/s/website/status/https%3A%2F%2Fbadge.daywalker.dev.svg)
 ```
 
-The website provider performs a safe HTTPS `HEAD` check with redirects disabled and a five-second timeout. It returns `up` for a 2xx or 3xx response and `down` for an HTTP error or connection failure.
+The website provider performs a safe HTTPS `HEAD` check with redirects disabled and a five-second timeout. Available metrics are `status`, `http-status`, `response-time`, `ssl-expiration`, `dns`, `uptime`, `incident`, and `version`. The last three read the `x-uptime-percentage`, `x-incident-state`, and `x-deployment-version` response headers respectively.
+
+
+### Fallbacks and collection images
+
+Add `fallback=source1,source2` to try providers in order when the primary provider fails. Boards can render a complete badge row or grid at `/collection?items=<base64url-json>&gap=8`.
 
 ## Health
 
@@ -55,4 +60,4 @@ Both endpoints are rate-limited or signature-protected and should remain behind 
 
 ## Private badges
 
-`POST /api/private-badges` creates a private GitHub badge definition for the authenticated user. It requires the application session and should not be called directly from untrusted client code.
+`POST /api/private-badges` creates a private GitHub badge definition for the authenticated user. `GET` lists definitions; `PATCH` supports metadata updates, `action: revoke`, and `action: rotate`. Private badges support expiration dates, access counts, last-access timestamps, and access logs after migration `db/003_badge_operations.sql`.

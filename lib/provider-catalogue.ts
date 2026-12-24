@@ -17,7 +17,7 @@ export const PROVIDERS: ProviderDefinition[] = [
   { id: "pypi", label: "PyPI", category: "core", metrics: ["version", "license", "python", "downloads"], argsLabel: "Package", placeholder: "requests" },
   { id: "crates", label: "crates.io", category: "core", metrics: ["version", "downloads", "recent", "license"], argsLabel: "Crate", placeholder: "serde" },
   { id: "codecov", label: "Codecov", category: "core", metrics: ["coverage"], argsLabel: "Owner/repository", placeholder: "codecov/codecov-action" },
-  { id: "website", label: "Website status", category: "public", metrics: ["status"], argsLabel: "HTTPS website URL", placeholder: "https://example.com" },
+  { id: "website", label: "Website & operations", category: "public", metrics: ["status", "http-status", "response-time", "ssl-expiration", "dns", "uptime", "incident", "version"], argsLabel: "HTTPS website URL", placeholder: "https://example.com" },
   { id: "gitlab", label: "GitLab", category: "public", metrics: ["stars", "forks", "issues"], argsLabel: "Namespace/project", placeholder: "gitlab-org/gitlab" },
   { id: "docker", label: "Docker Hub", category: "public", metrics: ["pulls", "updated", "stars", "tags"], argsLabel: "Namespace/image", placeholder: "library/node" },
   { id: "vscode", label: "VS Code Marketplace", category: "public", metrics: ["installs", "rating", "version"], argsLabel: "Publisher/extension", placeholder: "ms-vscode.vscode-typescript-next" },

@@ -3,6 +3,8 @@
 import { useRef, useSyncExternalStore } from "react";
 import { sanitize, uid, useBoards, writeBoards, type Board } from "@/lib/boards";
 import { buildSnippets } from "@/lib/snippets";
+import { BADGE_PACK_PRESETS, presetBoard } from "@/lib/presets";
+import { SectionBuilder } from "./SectionBuilder";
 
 const noop = () => () => {};
 const btn = "rounded-lg border border-line px-3 py-1.5 text-sm hover:border-muted";
@@ -32,6 +34,16 @@ export function BoardsView() {
     }
   }
 
+  function addPreset(id: string) {
+    const preset = BADGE_PACK_PRESETS.find((p) => p.id === id);
+    if (!preset) return;
+    const repo = prompt("Repository (owner/name)", "owner/repository") ?? "owner/repository";
+    const next = presetBoard(preset, { repo });
+    writeBoards([...boards, next]);
+  }
+
+  function importBadge() { const raw = prompt("Paste a Badgesmith or Shields.io badge URL"); if (!raw) return; try { const u = new URL(raw); if (!/^\/(b|s)\//.test(u.pathname)) throw new Error(); const item = { id: uid(), path: u.pathname + u.search, alt: u.pathname.split("/").filter(Boolean).at(-1)?.replace(/\.svg$/, "") ?? "badge" }; writeBoards(boards.length ? boards.map((b, i) => i === 0 ? { ...b, items: [...b.items, item] } : b) : [{ id: uid(), name: "Imported badges", items: [item] }]); } catch { alert("That does not look like a supported badge URL."); } }
+
   const markdown = (b: Board) => b.items.map((i) => buildSnippets(origin + i.path, i.alt).markdown).join("\n");
 
   return (
@@ -46,8 +58,17 @@ export function BoardsView() {
         <button className={btn} onClick={() => fileRef.current?.click()}>
           Import JSON
         </button>
+        <button className={btn} onClick={importBadge}>Import badge URL</button>
         <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
       </div>
+
+      <section className="rounded-xl border border-line bg-surface p-4">
+        <h2 className="font-semibold">Create a badge pack</h2>
+        <p className="mt-1 text-sm text-muted">Start with a coordinated README section, then edit or remove individual badges.</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          {BADGE_PACK_PRESETS.map((preset) => <button key={preset.id} className="rounded-lg border border-line p-3 text-left hover:border-accent" onClick={() => addPreset(preset.id)}><span className="block text-sm font-medium">{preset.name}</span><span className="text-xs text-muted">{preset.description}</span></button>)}
+        </div>
+      </section>
 
       {!boards.length && <p className="text-muted">No boards yet. Build a badge in the editor and press “Save to board”.</p>}
 
@@ -83,6 +104,7 @@ export function BoardsView() {
               </li>
             ))}
           </ul>
+          {!!b.items.length && <SectionBuilder board={b} onChange={(next) => writeBoards(boards.map((x) => x.id === next.id ? next : x))} />}
         </section>
       ))}
     </div>
