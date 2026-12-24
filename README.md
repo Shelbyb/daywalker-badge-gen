@@ -23,8 +23,8 @@
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/Shelbyb/daywalker-badge-gen"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="36"></a>
 </p>
 
-> [!TIP]
-> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) · <img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"> **Install:** [GitHub App](https://github.com/apps/badgesmith)
+> [!Note]Get Started
+> 🔗 **Try it:** [Badgesmith](https://badge.daywalker.dev) · <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"><img src="https://cdn.simpleicons.org/github" alt="GitHub" width="16" height="16"></picture> **Install:** [GitHub App](https://github.com/apps/badgesmith)
 </div>
 
 
