@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { featureEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
+export const dynamic = "force-dynamic";
 
 export default function PrivacyPage() {
   if (!featureEnabled("privacy")) notFound();

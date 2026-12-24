@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { featureEnabled } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Terms of Service" };
+export const dynamic = "force-dynamic";
 
 export default function TermsPage() {
   if (!featureEnabled("legal")) notFound();
