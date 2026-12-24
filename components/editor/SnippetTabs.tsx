@@ -32,14 +32,14 @@ export function SnippetTabs({ path, alt, link }: { path: string; alt: string; li
 
   return (
     <div>
-      <div role="tablist" className="flex gap-1 border-b border-line">
+      <div role="tablist" aria-label="Copy format" className="flex flex-wrap gap-1 border-b border-line pb-1">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`-mb-px border-b-2 px-3 py-1.5 text-sm ${tab === t.id ? "border-accent text-foreground" : "border-transparent text-muted hover:text-foreground"}`}
+            className={`-mb-px rounded-t-md border-b-2 px-2 py-1.5 text-xs sm:px-3 sm:text-sm ${tab === t.id ? "border-accent text-foreground" : "border-transparent text-muted hover:text-foreground"}`}
           >
             {t.label}
           </button>
