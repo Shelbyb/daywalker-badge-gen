@@ -6,7 +6,11 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -23,12 +27,4 @@ jobs:
       - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm test:coverage
-      - name: Update coverage badge
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          node -e "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('coverage/coverage-summary.json','utf8')).total; const color=s.lines.pct>=95?'brightgreen':s.lines.pct>=90?'green':'red'; fs.writeFileSync('coverage-badge.json', JSON.stringify({schemaVersion:1,label:'coverage',message:s.lines.pct.toFixed(1)+'%',color}));"
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add coverage-badge.json
-          git diff --cached --quiet || (git commit -m "Update coverage badge" && git push)
       - run: pnpm build

@@ -1,6 +1,6 @@
 # Edge security
 
-DigitalOcean App Platform does not currently express Cloudflare WAF or rate-limit rules in `.do/app.yaml`. The public hostname is therefore protected at the Cloudflare zone level. Configure these rules for `badge.daywalker.dev` (or manage the equivalent rules with the Cloudflare dashboard/API):
+DigitalOcean App Platform does not currently express Cloudflare WAF or rate-limit rules in `.do/deploy.template.yaml`. The public hostname is therefore protected at the Cloudflare zone level. Configure these rules for `badge.daywalker.dev` (or manage the equivalent rules with the Cloudflare dashboard/API):
 
 ## Rate limits
 

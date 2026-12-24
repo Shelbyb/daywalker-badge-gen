@@ -4,6 +4,8 @@ import Link from "next/link";
 import { DESCRIPTION, KEYWORDS, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import "./globals.css";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -67,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <div className="flex-1">{children}</div>
         <footer className="border-t border-line py-6 text-center text-sm text-muted">
-          Copyright © {new Date().getFullYear()} Daywalker.dev
+          Copyright © {CURRENT_YEAR} Daywalker.dev
           <span className="mx-2">|</span>
           <Link href="/privacy" className="hover:text-foreground">Privacy Policy</Link>
           <span className="mx-2">|</span>

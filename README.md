@@ -7,8 +7,8 @@
 
   Design badges in the editor, embed them in Markdown, or self-host the whole service.
 
-  [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
-  [![Coverage](https://badge.daywalker.dev/b/pill/coverage/100%25.svg?c=,2ea44f&i=,shieldcheck)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![CI](https://badge.daywalker.dev/s/github/actions/Shelbyb/daywalker-badge-gen/ci.yml.svg)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/ci.yml)
+  [![Coverage](https://badge.daywalker.dev/s/json/coverage?url=https%3A%2F%2Fraw.githubusercontent.com%2FShelbyb%2Fdaywalker-badge-gen%2Fmain%2Fcoverage-badge.json&path=%24.message)](https://github.com/Shelbyb/daywalker-badge-gen/actions/workflows/coverage.yml)
   [![status: stable](https://badge.daywalker.dev/s/json/Status?c=%2Ca056d2&ic=ff0000&style=terminal&url=https%3A%2F%2Fbadge.daywalker.dev%2Fapi%2Fhealth&path=%24.status)](https://badge.daywalker.dev/)
 
   [![Node.js](https://badge.daywalker.dev/b/pill/node/22.svg?c=,339933&i=,nodedotjs)](https://nodejs.org/)
