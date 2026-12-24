@@ -1,8 +1,11 @@
 import { Resend } from "resend";
+import { allowRequest, clientKey } from "@/lib/rate-limit";
+import { logError, logEvent } from "@/lib/observability";
 
 const MAX_MESSAGE = 5000;
 
 export async function POST(req: Request) {
+  if (!allowRequest(clientKey(req, "contact"), 5, 10 * 60_000)) return new Response("Too many requests", { status: 429 });
   const form = await req.formData();
   const topic = String(form.get("topic") ?? "Other");
   const email = String(form.get("email") ?? "").trim();
@@ -21,6 +24,7 @@ export async function POST(req: Request) {
   if (!apiKey || !to || !from) return new Response("Contact form is not configured", { status: 503 });
   const resend = new Resend(apiKey);
   const sent = await resend.emails.send({ from, to, replyTo: email, subject: `[Badgesmith ${topic}] Contact form message`, text: `Topic: ${topic}\nFrom: ${email}\n\n${message}` });
-  if (sent.error) return new Response("Unable to send message", { status: 502 });
+  if (sent.error) { logError("contact.send_failed", sent.error, { topic }); return new Response("Unable to send message", { status: 502 }); }
+  logEvent("contact.sent", { topic });
   return new Response("Message sent", { status: 200 });
 }

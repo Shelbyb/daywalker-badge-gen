@@ -50,7 +50,7 @@ services:
         type: SECRET
       - key: CONTACT_FROM_EMAIL
         scope: RUN_TIME
-        value: Badgesmith <onboarding@resend.dev>
+        value: Badgesmith <badgesmith@daywalker.dev>
       - key: CONTACT_TO_EMAIL
         scope: RUN_TIME
         value: privacy@daywalker.dev
