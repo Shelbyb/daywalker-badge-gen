@@ -8,8 +8,9 @@ import { pypi } from "./pypi";
 import { series } from "./series";
 import { marketplaces } from "./marketplaces";
 import { nuget, rubygems } from "./packages";
+import { publicApis } from "./public-apis";
 import type { Source } from "./types";
 
-export const SOURCES: Record<string, Source> = { github, npm, pypi, crates, codecov, docker, json, series, ...marketplaces, rubygems, nuget };
+export const SOURCES: Record<string, Source> = { github, npm, pypi, crates, codecov, docker, json, series, ...marketplaces, rubygems, nuget, ...publicApis };
 export { SourceError } from "./types";
 export type { SourceResult } from "./types";
